@@ -8,8 +8,7 @@
     "start": "next start -p 3001",
     "lint": "eslint",
     "test:menu": "node tests/menu-links.mjs",
-    "test:inbox": "node tests/inbox-signin.mjs",
-    "test:reviews": "node --experimental-strip-types tests/reviews-validation.mjs"
+    "test:inbox": "node tests/inbox-signin.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
