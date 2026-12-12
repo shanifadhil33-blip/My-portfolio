@@ -17,10 +17,10 @@ export const GITHUB_URL = "https://github.com/shanifadhil33-blip";
 
 export const ROLE = "Applied AI Engineer";
 
-export const HEADLINE = "I design, build and ship complete software products.";
+export const HEADLINE = "Software with AI that does real work.";
 
 export const SUBHEADLINE =
-  "Applied AI Engineer and architect. From system design and data to security and deployment, I own the whole build and hand back a finished product.";
+  "Applied AI Engineer. I turn slow, manual work into finished products where AI reads, decides and acts, then ship them tested, secure and ready for real users.";
 
 export const PAGE_TITLE = "Adhil Shanif | Applied AI Engineer";
 
