@@ -25,7 +25,7 @@ export const SUBHEADLINE =
 export const PAGE_TITLE = "Adhil Shanif | Applied AI Engineer";
 
 export const PAGE_DESCRIPTION =
-  "I build web apps, backends, integrations and AI features, from scope to a tested, deployed product. Based in Dubai, working remotely with teams, founders and businesses.";
+  "Applied AI Engineer in Dubai. I turn slow, manual work into finished products where AI reads, decides and acts, then ship them tested, secure and ready for real users.";
 
 export function mailtoHref(subject: string): string {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
