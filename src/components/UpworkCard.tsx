@@ -1,4 +1,5 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Crown, MapPin, Star } from "lucide-react";
 import { UPWORK_URL } from "@/lib/site";
 
 function UpworkLogo({ className }: { className?: string }) {
@@ -9,51 +10,104 @@ function UpworkLogo({ className }: { className?: string }) {
   );
 }
 
+/** Blue hexagon with a star, the Top Rated mark. */
+function TopRatedMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-6 w-6 shrink-0">
+      <path d="M12 1.6 21 6.8v10.4l-9 5.2-9-5.2V6.8z" fill="#2f6bff" />
+      <path d="m12 7.1 1.46 2.96 3.27.48-2.37 2.3.56 3.25L12 14.56l-2.92 1.53.56-3.25-2.37-2.3 3.27-.48z" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Stat({ value, label, children }: { value: string; label: string; children?: React.ReactNode }) {
+  return (
+    <div className="min-w-0 px-3 first:pl-0 last:pr-0 sm:px-5">
+      <p className="flex items-center gap-1.5 text-[22px] font-semibold leading-none tracking-[-0.02em] text-foreground sm:text-3xl">
+        {value}
+        {children}
+      </p>
+      <p className="mt-2 text-sm leading-tight text-muted">{label}</p>
+    </div>
+  );
+}
+
 export default function UpworkCard() {
   return (
-    <section aria-label="Upwork reviews" className="zone-dark relative">
-      <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-6">
-        <a
-          href={UPWORK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block overflow-hidden rounded-[28px] p-px transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.99]"
-          style={{ background: "linear-gradient(135deg, rgba(20,168,0,0.75), rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.04) 60%, rgba(20,168,0,0.45))" }}
+    <section aria-label="Upwork profile" className="zone-dark relative px-5 pb-20 sm:px-6 md:pb-28">
+      <div className="mx-auto max-w-5xl">
+        <div
+          className="relative rounded-[28px] p-px shadow-[0_30px_80px_-30px_rgba(20,168,0,0.45)]"
+          style={{ background: "linear-gradient(135deg, rgba(20,168,0,0.85), rgba(255,255,255,0.1) 38%, rgba(255,255,255,0.05) 62%, rgba(20,168,0,0.55))" }}
         >
           <div
-            className="relative flex flex-col gap-6 rounded-[27px] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-7"
-            style={{ background: "radial-gradient(120% 140% at 0% 0%, rgba(20,168,0,0.22), rgba(10,14,12,0.92) 55%), #0b0f0d" }}
+            className="relative overflow-hidden rounded-[27px] px-5 py-6 sm:px-8 sm:py-8"
+            style={{ background: "radial-gradient(110% 130% at 0% 0%, rgba(20,168,0,0.24), rgba(10,14,12,0.94) 55%), #0b0f0d" }}
           >
-            <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#14a800]/20 blur-3xl transition-opacity duration-300 group-hover:opacity-90" />
-            <div className="relative flex items-center gap-5">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#14a800] text-white shadow-[0_10px_30px_rgba(20,168,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] sm:h-[72px] sm:w-[72px]">
-                <UpworkLogo className="h-9 w-9 sm:h-10 sm:w-10" />
+            <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#14a800]/25 blur-3xl" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-[#14a800]/10 blur-3xl" />
+
+            <p className="relative flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14a800] text-white shadow-[0_8px_22px_rgba(20,168,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]">
+                <UpworkLogo className="h-6 w-6" />
               </span>
+              <span className="text-base font-medium text-foreground">Freelancer profile</span>
+            </p>
+
+            <div className="relative mt-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
               <div className="min-w-0">
-                <p className="text-xs font-bold tracking-[0.13em] text-[#6fda5c] uppercase">Top Rated on Upwork</p>
-                <p className="mt-1 text-xl font-medium tracking-[-0.02em] text-foreground sm:text-2xl">Verified client reviews</p>
-                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted">
-                  <span className="flex text-[#f5b301]" aria-hidden>
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
-                    ))}
+                <div className="flex items-center gap-4 sm:gap-5">
+                  <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-[#14a800]/70 ring-offset-2 ring-offset-[#0b0f0d] sm:h-24 sm:w-24">
+                    <Image
+                      src="/adhil-portrait.jpg"
+                      alt="Portrait of Adhil Shanif"
+                      fill
+                      sizes="96px"
+                      className="rounded-full object-cover object-[50%_22%]"
+                    />
                   </span>
-                  <span>5.0 rating</span>
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {["$10K+ earned", "100% Job Success", "Top Rated"].map((stat) => (
-                    <li key={stat} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-sm font-medium text-foreground backdrop-blur">
-                      {stat}
-                    </li>
-                  ))}
+                  <div className="min-w-0">
+                    <p className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-[28px]">Adhil S.</p>
+                    <p className="mt-1 flex items-center gap-1.5 text-base text-muted">
+                      <MapPin size={16} aria-hidden className="shrink-0" />
+                      United Arab Emirates
+                    </p>
+                  </div>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  <li className="inline-flex min-h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] py-1 pr-3.5 pl-1.5 text-sm font-medium text-foreground backdrop-blur">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2f6bff] text-white">
+                      <Crown size={13} aria-hidden fill="currentColor" strokeWidth={1.5} />
+                    </span>
+                    100% Job Success
+                  </li>
+                  <li className="inline-flex min-h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] py-1 pr-3.5 pl-1.5 text-sm font-medium text-foreground backdrop-blur">
+                    <TopRatedMark />
+                    Top Rated
+                  </li>
                 </ul>
               </div>
+
+              <div className="flex shrink-0 flex-col gap-4 lg:w-[24rem]">
+                <div className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4 backdrop-blur sm:px-5">
+                  <Stat value="$10K+" label="Total earnings" />
+                  <Stat value="4" label="Total jobs" />
+                  <Stat value="5.0" label="2 reviews">
+                    <Star size={18} aria-hidden fill="#f5b301" strokeWidth={0} />
+                  </Stat>
+                </div>
+                <a
+                  href={UPWORK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#14a800] px-6 text-base font-medium text-white shadow-[0_8px_24px_rgba(20,168,0,0.35)] transition-[background-color,transform] duration-150 hover:bg-[#108a00] active:scale-[0.98]"
+                >
+                  See all reviews on Upwork <ArrowUpRight size={18} aria-hidden />
+                </a>
+              </div>
             </div>
-            <span className="relative inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-full bg-[#14a800] px-6 text-base font-medium text-white shadow-[0_8px_24px_rgba(20,168,0,0.35)] transition-colors duration-150 group-hover:bg-[#108a00] sm:self-auto">
-              See all reviews on Upwork <ArrowUpRight size={18} aria-hidden />
-            </span>
           </div>
-        </a>
+        </div>
       </div>
     </section>
   );
