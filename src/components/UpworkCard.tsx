@@ -38,8 +38,15 @@ export default function UpworkCard() {
                       <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
                     ))}
                   </span>
-                  <span>5.0 from real Upwork clients</span>
+                  <span>5.0 rating</span>
                 </p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {["$10K+ earned", "100% Job Success", "Top Rated"].map((stat) => (
+                    <li key={stat} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-sm font-medium text-foreground backdrop-blur">
+                      {stat}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
             <span className="relative inline-flex min-h-12 items-center justify-center gap-2 self-stretch rounded-full bg-[#14a800] px-6 text-base font-medium text-white shadow-[0_8px_24px_rgba(20,168,0,0.35)] transition-colors duration-150 group-hover:bg-[#108a00] sm:self-auto">
