@@ -25,7 +25,7 @@ const approvals = [
 /** The company brain: several AI agents working from one shared folder of skills, knowledge and rules. */
 export default function AgentBrain() {
   return (
-    <section id="agents" aria-labelledby="agents-title" className="zone-dark relative px-5 py-24 sm:px-6 md:py-36">
+    <section id="agents" aria-labelledby="agents-title" className="zone-dark zone-raised relative px-5 py-24 sm:px-6 md:py-36">
       <div className="mx-auto max-w-6xl">
         <SectionHead
           id="agents-title"

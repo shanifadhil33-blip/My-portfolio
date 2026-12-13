@@ -51,6 +51,9 @@
    No glows, colour clouds, rings or top hairlines. */
 section.zone-light { background: #efefef; }
 section.zone-dark { background: #000000; }
+/* A lifted dark band, so dark sections that follow each other still read as separate parts. */
+.zone-raised { --background: #0b1219; --surface: #111b25; --border: #243240; }
+section.zone-raised { background: #0b1219; border-top: 1px solid #1c2833; }
 
 @theme inline {
   --color-background: var(--background);
@@ -636,4 +639,13 @@ section.glow::before { display: none; display: none; }
 .page-enter { animation: page-enter 420ms cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) {
   .page-enter { animation: none; }
+}
+
+/* ---------- Hero cut-out portrait ---------- */
+/* The portrait has no box: a soft sky light sits behind him and the photo fades into the page. */
+.hero-cutout { background: transparent; -webkit-mask-image: none; }
+.hero-cutout-light {
+  background:
+    radial-gradient(55% 45% at 50% 42%, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0) 70%),
+    radial-gradient(70% 40% at 50% 100%, rgba(14, 116, 144, 0.18), rgba(14, 116, 144, 0) 70%);
 }

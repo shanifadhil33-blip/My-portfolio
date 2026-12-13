@@ -12,7 +12,7 @@ const iconLink =
   "flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors duration-150 hover:border-white/40 hover:bg-white/10 active:bg-white/15";
 
 /**
- * A round portrait that turns like a coin. Swipe or drag sideways to spin it, tap to flip.
+ * A cut-out portrait that turns like a card. Swipe or drag sideways to spin it, tap to flip.
  * The back carries the contact links. Vertical swipes still scroll the page.
  */
 export default function HeroCard() {
@@ -95,7 +95,7 @@ export default function HeroCard() {
   return (
     <div className="mx-auto flex w-full max-w-[20rem] flex-col items-center">
       <div
-        className="hero-coin coin-scene relative aspect-square w-[min(15rem,62vw)] select-none sm:w-[17rem] lg:w-[min(20rem,max(15rem,42svh))]"
+        className="hero-coin coin-scene relative aspect-[880/1024] w-[min(18rem,74vw)] select-none sm:w-[19rem] lg:w-[min(23rem,max(17rem,48svh))]"
         style={{ touchAction: "pan-y" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -110,36 +110,37 @@ export default function HeroCard() {
             onClick={flip}
             inert={showingBack}
             aria-label="Flip the card for contact links"
-            className="coin-face absolute inset-0 overflow-hidden rounded-full bg-surface"
+            className="coin-face hero-cutout absolute inset-0 overflow-hidden rounded-[28px]"
             style={{ transform: "translateZ(1px)" }}
           >
+            <span aria-hidden className="hero-cutout-light pointer-events-none absolute inset-0" />
             <Image
-              src="/adhil-portrait.jpg"
+              src="/adhil-cutout.webp"
               alt="Portrait of Adhil Shanif"
               fill
               priority
               draggable={false}
-              sizes="(max-width: 640px) 62vw, 320px"
-              className="pointer-events-none rounded-full object-cover object-[50%_22%]"
+              sizes="(max-width: 640px) 74vw, 368px"
+              className="pointer-events-none object-contain object-bottom"
             />
-            <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]" />
           </button>
 
           {/* Back */}
           <div
             inert={!showingBack}
-            className="coin-face absolute inset-0 flex flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_20%,#13293a,#070d14_70%)] px-4 text-center text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+            className="coin-face absolute inset-0 flex flex-col items-center justify-center rounded-[28px] bg-[radial-gradient(120%_90%_at_30%_10%,#13293a,#070d14_70%)] px-5 text-center text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
             style={{ transform: "rotateY(180deg) translateZ(1px)" }}
           >
             <p className="font-mono text-[11px] tracking-[0.2em] text-sky-300 uppercase">Get in touch</p>
-            <p className="mt-1.5 text-lg font-semibold tracking-tight">Adhil Shanif</p>
-            <div className="mt-3 grid grid-cols-4 gap-1.5">
+            <p className="mt-2 text-2xl font-semibold tracking-tight">Adhil Shanif</p>
+            <p className="mt-1 text-sm text-white/60">Applied AI Engineer · Dubai</p>
+            <div className="mt-6 grid grid-cols-2 gap-2.5 min-[380px]:grid-cols-4">
               <a href={`mailto:${EMAIL}`} className={iconLink} aria-label="Email" title="Email"><Mail size={17} aria-hidden /></a>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label="LinkedIn" title="LinkedIn"><LinkedinIcon size={17} /></a>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label="WhatsApp" title="WhatsApp"><WhatsappIcon size={17} /></a>
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label="GitHub" title="GitHub"><GithubIcon size={17} /></a>
             </div>
-            <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-xs text-sky-300 underline-offset-4 hover:underline">
+            <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm text-sky-300 underline-offset-4 hover:underline">
               Top Rated on Upwork
             </a>
           </div>

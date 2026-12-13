@@ -37,11 +37,11 @@ export default function UpworkCard() {
     <section aria-label="Upwork profile" className="upwork-band zone-dark relative pb-20 md:pb-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div
-          className="relative rounded-[28px] bg-white/15 p-px shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]"
+          className="relative rounded-[28px] bg-gradient-to-b from-sky-300/40 to-white/10 p-px shadow-[0_30px_80px_-30px_rgba(56,189,248,0.35)]"
         >
           <div
             className="relative overflow-hidden rounded-[27px] px-5 py-6 sm:px-8 sm:py-8"
-            style={{ background: "radial-gradient(110% 130% at 0% 0%, rgba(255,255,255,0.07), rgba(12,12,12,0.96) 55%), #0a0a0a" }}
+            style={{ background: "radial-gradient(110% 130% at 0% 0%, rgba(56,189,248,0.14), rgba(17,27,37,0.98) 55%), #111b25" }}
           >
 
             <p className="relative flex items-center gap-3">
@@ -54,7 +54,7 @@ export default function UpworkCard() {
             <div className="relative mt-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
               <div className="min-w-0">
                 <div className="flex items-center gap-4 sm:gap-5">
-                  <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-white/70 ring-offset-2 ring-offset-[#0a0a0a] sm:h-24 sm:w-24">
+                  <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-white/70 ring-offset-2 ring-offset-[#111b25] sm:h-24 sm:w-24">
                     <Image
                       src="/adhil-portrait.jpg"
                       alt="Portrait of Adhil Shanif"

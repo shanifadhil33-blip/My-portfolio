@@ -3,7 +3,7 @@ import { SectionHead } from "./ui";
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="zone-light relative border-t border-border px-5 py-24 sm:px-6 md:py-36">
+    <section id="about" aria-labelledby="about-title" className="zone-dark zone-raised relative px-5 py-24 sm:px-6 md:py-36">
       <div className="mx-auto max-w-6xl">
         <SectionHead id="about-title" n="04" label="About" title="Adhil Shanif" />
         <div className="about-copy mt-10 max-w-3xl space-y-5">
