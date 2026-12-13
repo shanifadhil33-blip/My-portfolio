@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { PillLink, SectionHead } from "./ui";
 
-const agents = ["Claude Duet", "Metamuse", "Grokbot", "ChatGPT and Dot"];
+const agents = ["Claude Duet", "Metamuse", "Grokbot", "OpenAI Dots"];
 
 const brain = [
   { name: "Skills", detail: "How each job is done, step by step." },
@@ -106,7 +106,7 @@ export default function AgentBrain() {
             </div>
             <div className="border-t border-border pt-8">
               <p className="text-pretty text-base leading-relaxed text-foreground">
-                I run this myself every day. Claude Duet, Metamuse, Grokbot and ChatGPT with its Dot agent all work from one brain folder. I can set the same thing up for your company.
+                I run this myself every day. Claude Duet, Metamuse, Grokbot and OpenAI Dots all work from one brain folder. I can set the same thing up for your company.
               </p>
               <div className="mt-6">
                 <PillLink href="/brief?type=business">Set this up for my company</PillLink>
