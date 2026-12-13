@@ -633,3 +633,9 @@ section.glow::before { display: none; }
   .client-case-body p { font-size: .875rem; line-height: 1.45; }
   .client-case-body .mt-4 { margin-top: .75rem; }
 }
+
+/* The Upwork card band continues the hero: same black ground, no hairline and no second glow,
+   so the hero's top right glow never restarts as a rectangle. Its top padding stays small. */
+#main > section.upwork-band.zone-dark:not(#hero) { background: #000000; padding-top: 0.5rem; }
+@media (min-width: 641px) { #main > section.upwork-band.zone-dark:not(#hero) { padding-top: 1rem; } }
+

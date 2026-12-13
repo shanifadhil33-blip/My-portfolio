@@ -34,8 +34,8 @@ function Stat({ value, label, children }: { value: string; label: string; childr
 
 export default function UpworkCard() {
   return (
-    <section aria-label="Upwork profile" className="zone-dark relative px-5 pb-20 sm:px-6 md:pb-28">
-      <div className="mx-auto max-w-5xl">
+    <section aria-label="Upwork profile" className="upwork-band zone-dark relative pb-20 md:pb-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div
           className="relative rounded-[28px] p-px shadow-[0_30px_80px_-30px_rgba(20,168,0,0.45)]"
           style={{ background: "linear-gradient(135deg, rgba(20,168,0,0.85), rgba(255,255,255,0.1) 38%, rgba(255,255,255,0.05) 62%, rgba(20,168,0,0.55))" }}
@@ -48,7 +48,7 @@ export default function UpworkCard() {
             <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-[#14a800]/10 blur-3xl" />
 
             <p className="relative flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14a800] text-white shadow-[0_8px_22px_rgba(20,168,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black shadow-[0_8px_22px_rgba(0,0,0,0.45),inset_0_0_0_1px_rgba(255,255,255,0.6)]">
                 <UpworkLogo className="h-6 w-6" />
               </span>
               <span className="text-base font-medium text-foreground">Freelancer profile</span>
