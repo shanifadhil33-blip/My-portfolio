@@ -95,7 +95,7 @@ export default function HeroCard() {
   return (
     <div className="mx-auto flex w-full max-w-[24rem] flex-col items-center">
       <div
-        className="hero-coin coin-scene relative aspect-[880/1024] w-[min(21rem,84vw)] select-none sm:w-[21rem] lg:w-[min(23rem,max(17rem,48svh))]"
+        className="hero-coin coin-scene relative aspect-[880/829] w-[min(21rem,84vw)] select-none sm:w-[21rem] lg:w-[min(23rem,max(17rem,48svh))]"
         style={{ touchAction: "pan-y" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -113,7 +113,6 @@ export default function HeroCard() {
             className="coin-face hero-cutout absolute inset-0 overflow-hidden rounded-[28px]"
             style={{ transform: "translateZ(1px)" }}
           >
-            <span aria-hidden className="hero-cutout-light pointer-events-none absolute inset-0" />
             <Image
               src="/adhil-cutout.webp"
               alt="Portrait of Adhil Shanif"

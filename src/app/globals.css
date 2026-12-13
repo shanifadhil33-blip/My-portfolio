@@ -642,10 +642,5 @@ section.glow::before { display: none; display: none; }
 }
 
 /* ---------- Hero cut-out portrait ---------- */
-/* The portrait has no box: a soft sky light sits behind him and the photo fades into the page. */
+/* The portrait has no box or light behind it: the cut-out sits straight on the page. */
 .hero-cutout { background: transparent; -webkit-mask-image: none; }
-.hero-cutout-light {
-  background:
-    radial-gradient(60% 50% at 50% 40%, rgba(56, 189, 248, 0.34), rgba(56, 189, 248, 0) 72%),
-    radial-gradient(70% 40% at 50% 100%, rgba(14, 116, 144, 0.18), rgba(14, 116, 144, 0) 70%);
-}
