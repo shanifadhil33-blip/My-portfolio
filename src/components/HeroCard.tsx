@@ -114,7 +114,8 @@ export default function HeroCard() {
             style={{ transform: "translateZ(1px)" }}
           >
             <Image
-              src="/adhil-cutout.webp"
+              src="/adhil-cutout-full.webp"
+              unoptimized
               alt="Portrait of Adhil Shanif"
               fill
               priority
