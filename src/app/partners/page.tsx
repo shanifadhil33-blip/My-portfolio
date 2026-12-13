@@ -26,7 +26,7 @@ const points = [
 
 export default function PartnersPage() {
   return (
-    <main className="flex-1 px-5 py-16 sm:px-6 md:py-28">
+    <main className="page-enter flex-1 px-5 py-16 sm:px-6 md:py-28">
       <div className="mx-auto max-w-2xl">
         <BackHome />
         <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">

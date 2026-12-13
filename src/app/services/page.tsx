@@ -36,7 +36,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={servicesGraph(DESCRIPTION)} />
-      <main id="main" className="flex-1">
+      <main id="main" className="page-enter flex-1">
         <section className="zone-light px-5 pt-8 pb-14 sm:px-6 md:pb-20">
           <div className="mx-auto max-w-6xl">
             <nav aria-label="Breadcrumb" className="rise">

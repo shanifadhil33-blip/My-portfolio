@@ -15,7 +15,7 @@ const P = "mt-2 text-muted leading-relaxed";
 
 export default function Privacy() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-10 sm:px-6">
+    <main className="page-enter mx-auto max-w-2xl px-5 py-10 sm:px-6">
       <BackHome />
       <h1 className="mt-6 text-3xl font-medium tracking-tight text-foreground">Privacy</h1>
       <p className="mt-1 text-sm text-muted">Last updated 12 October 2026</p>

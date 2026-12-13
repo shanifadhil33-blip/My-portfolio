@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function BriefPage() {
   return (
-    <main className="flex flex-1 flex-col px-5 py-16 sm:px-6 sm:py-24">
+    <main className="page-enter flex flex-1 flex-col px-5 py-16 sm:px-6 sm:py-24">
       <BriefForm />
     </main>
   );
