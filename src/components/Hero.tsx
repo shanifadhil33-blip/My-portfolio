@@ -1,22 +1,22 @@
 import { ArrowDown } from "lucide-react";
-import { HEADLINE, SUBHEADLINE, UPWORK_URL } from "@/lib/site";
+import { HEADLINE, SUBHEADLINE } from "@/lib/site";
 import HeroCard from "./HeroCard";
 import { GhostLink, PillLink } from "./ui";
 
 const proof = [
-  { label: "Top Rated on Upwork", href: UPWORK_URL },
-  { label: "Multi-tenant SaaS delivered" },
+  { label: "AI features in production" },
+  { label: "Multi tenant SaaS delivered" },
   { label: "Database to deployment" },
 ];
 
 export default function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-title" className="zone-dark glow relative">
-      <div className="hero-layout relative mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 items-center gap-14 px-5 pt-28 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pt-[clamp(5rem,13svh,6rem)] lg:pb-[clamp(1.5rem,5svh,4rem)]">
+      <div className="hero-layout relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 pt-28 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pt-[clamp(5rem,13svh,6rem)] lg:pb-[clamp(1.5rem,5svh,4rem)]">
         <div className="hero-copy min-w-0 lg:col-span-7 @container">
           <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-[1.65] font-bold tracking-[0.13em] text-accent uppercase" style={{ "--d": 0 } as React.CSSProperties}>
             <span className="text-accent">Adhil Shanif</span>
-            <span aria-hidden className="h-px w-6 bg-accent/40" />
+            <span aria-hidden className="hidden text-accent/70 min-[431px]:inline">·</span>
             <span>Applied AI Engineer · Dubai</span>
           </p>
 
@@ -42,13 +42,7 @@ export default function Hero() {
             {proof.map((item) => (
               <li key={item.label} className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center underline-offset-4 hover:text-foreground hover:underline">
-                    {item.label}
-                  </a>
-                ) : (
-                  item.label
-                )}
+                {item.label}
               </li>
             ))}
           </ul>

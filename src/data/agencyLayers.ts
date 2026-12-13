@@ -49,7 +49,7 @@ export const engineeringLayers: LayerCard[] = [
       "Nothing touches production data without your approval",
     ],
     get: ["Migration files with verify and rollback steps", "A short written map of the data model"],
-    proof: "Multi-tenant recommendation platform: a 23 table Postgres schema with row level security on every table.",
+    proof: "Multi tenant recommendation platform: a 23 table Postgres schema with row level security on every table.",
   },
   {
     id: "integrations",
@@ -85,7 +85,7 @@ export const engineeringLayers: LayerCard[] = [
       "Security findings are written up before anything is changed",
     ],
     get: ["Tested endpoints and jobs", "A written list of findings and what was fixed"],
-    proof: "Multi-tenant recommendation platform: admin and publishing workflows with tenant isolation and versioned snapshots.",
+    proof: "Multi tenant recommendation platform: admin and publishing workflows with tenant isolation and versioned snapshots.",
   },
   {
     id: "ai",
@@ -178,5 +178,5 @@ export const wholeBuild: LayerCard = {
     "Milestones you approve one at a time",
   ],
   get: ["A deployed application in your accounts", "Documentation and a written handover"],
-  proof: "Multi-tenant recommendation platform: delivered across four approved milestones, then rehired for the next phase.",
+  proof: "Multi tenant recommendation platform: delivered across four approved milestones, then rehired for the next phase.",
 };
