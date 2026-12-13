@@ -95,7 +95,7 @@ export default function HeroCard() {
   return (
     <div className="mx-auto flex w-full max-w-[24rem] flex-col items-center">
       <div
-        className="hero-coin coin-scene relative aspect-[760/1024] w-[min(21rem,84vw)] select-none sm:w-[21rem] lg:w-[min(23rem,max(17rem,48svh))]"
+        className="hero-coin coin-scene relative aspect-[880/1024] w-[min(21rem,84vw)] select-none sm:w-[21rem] lg:w-[min(23rem,max(17rem,48svh))]"
         style={{ touchAction: "pan-y" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -110,7 +110,7 @@ export default function HeroCard() {
             onClick={flip}
             inert={showingBack}
             aria-label="Flip the card for contact links"
-            className="coin-face hero-cutout absolute inset-0 overflow-hidden"
+            className="coin-face hero-cutout absolute inset-0"
             style={{ transform: "translateZ(1px)" }}
           >
             <Image
