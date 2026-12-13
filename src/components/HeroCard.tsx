@@ -110,7 +110,7 @@ export default function HeroCard() {
             onClick={flip}
             inert={showingBack}
             aria-label="Flip the card for contact links"
-            className="coin-face hero-cutout absolute inset-0 overflow-hidden rounded-[28px]"
+            className="coin-face hero-cutout absolute inset-0 overflow-hidden"
             style={{ transform: "translateZ(1px)" }}
           >
             <Image
