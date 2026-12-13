@@ -133,7 +133,6 @@ export default function HeroCard() {
           >
             <p className="font-mono text-[11px] tracking-[0.2em] text-sky-300 uppercase">Get in touch</p>
             <p className="mt-1.5 text-lg font-semibold tracking-tight">Adhil Shanif</p>
-            <p className="mt-0.5 text-xs text-white/60">Replies within 24 hours</p>
             <div className="mt-3 grid grid-cols-4 gap-1.5">
               <a href={`mailto:${EMAIL}`} className={iconLink} aria-label="Email" title="Email"><Mail size={17} aria-hidden /></a>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label="LinkedIn" title="LinkedIn"><LinkedinIcon size={17} /></a>
