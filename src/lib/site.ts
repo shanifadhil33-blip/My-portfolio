@@ -17,7 +17,7 @@ export const GITHUB_URL = "https://github.com/shanifadhil33-blip";
 
 export const ROLE = "Applied AI Engineer";
 
-export const HEADLINE = "Software with AI at its core.";
+export const HEADLINE = "Complete software, with AI where it counts.";
 
 export const SUBHEADLINE =
   "I turn slow, manual work into finished products where AI reads, decides and acts, then ship them tested, secure and ready for real users.";
