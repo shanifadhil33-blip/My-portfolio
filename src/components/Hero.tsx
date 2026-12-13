@@ -14,9 +14,9 @@ export default function Hero() {
     <section id="hero" aria-labelledby="hero-title" className="zone-dark glow relative">
       <div className="hero-layout relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 pt-28 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pt-[clamp(5rem,13svh,6rem)] lg:pb-[clamp(1.5rem,5svh,4rem)]">
         <div className="hero-copy min-w-0 lg:col-span-7 @container">
-          <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-[1.65] font-bold tracking-[0.13em] text-accent uppercase" style={{ "--d": 0 } as React.CSSProperties}>
-            <span className="text-accent">Adhil Shanif</span>
-            <span aria-hidden className="hidden text-accent/70 min-[431px]:inline">·</span>
+          <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] leading-[1.65] font-medium text-muted" style={{ "--d": 0 } as React.CSSProperties}>
+            <span className="text-foreground">Adhil Shanif</span>
+            <span aria-hidden className="hidden min-[431px]:inline">·</span>
             <span>Applied AI Engineer · Dubai</span>
           </p>
 
@@ -38,14 +38,9 @@ export default function Hero() {
             </GhostLink>
           </div>
 
-          <ul className="hero-proof rise mt-12 lg:mt-[clamp(1.25rem,5svh,3rem)] flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6 text-sm text-muted" style={{ "--d": 4 } as React.CSSProperties}>
-            {proof.map((item) => (
-              <li key={item.label} className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-                {item.label}
-              </li>
-            ))}
-          </ul>
+          <p className="hero-proof rise mt-12 lg:mt-[clamp(1.25rem,5svh,3rem)] border-t border-border pt-6 text-sm text-muted" style={{ "--d": 4 } as React.CSSProperties}>
+            {proof.map((item) => item.label).join(" · ")}
+          </p>
         </div>
 
         <div className="hero-portrait lift min-w-0 lg:col-span-5">

@@ -37,7 +37,7 @@ export default function HowIWork() {
   return (
     <section id="how-i-work" aria-labelledby="how-title" className="zone-dark glow relative px-5 py-24 sm:px-6 md:py-36">
       <div className="mx-auto max-w-6xl">
-        <SectionHead id="how-title" n="02" label="How I work" title="From brief to a deployed product." />
+        <SectionHead id="how-title" n="02" label="How I work" title="From brief to a deployed product" />
         <div className="mt-12 md:mt-16">
           <LayerStack aside={<HowAside />} />
         </div>

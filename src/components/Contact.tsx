@@ -74,7 +74,7 @@ export default function Contact() {
               id="contact-title"
               n="05"
               label="Contact"
-              title="Tell me what you need built."
+              title="Tell me what you need built"
               lead="WhatsApp and email are the main ways to reach me. The brief form is optional if you would rather write it out. I reply within 24 hours."
             />
           </div>

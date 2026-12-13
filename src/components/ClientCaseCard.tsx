@@ -37,17 +37,7 @@ export default function ClientCaseCard({ study }: { study: ClientCaseStudy }) {
         <p className="client-case-summary mt-2 text-pretty text-base leading-relaxed text-muted">
           {study.summary}
         </p>
-        <h4 className="mt-4 mb-2 text-sm font-medium text-muted">Stack</h4>
-        <ul className="flex flex-wrap gap-1.5">
-          {study.stack.map((text) => (
-            <li
-              key={text}
-              className="rounded-full border border-border px-2.5 py-1 text-xs text-muted"
-            >
-              {text}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-4 text-sm text-muted">{study.stack.slice(0, 2).join(" · ")}</p>
         <p className="client-case-action mt-4 flex min-h-11 items-center gap-2 text-sm font-medium text-accent" aria-hidden="true">
           <ArrowUpRight className="shrink-0" size={16} aria-hidden />
           <span>Open</span>

@@ -1,23 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-
-/** "(01) Work": numbered circle plus an outlined pill. */
-export function SectionLabel({ n, children, center = false }: { n: string; children: React.ReactNode; center?: boolean }) {
-  return (
-    <p className={`flex items-center gap-3 ${center ? "justify-center" : ""}`}>
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground font-mono text-sm text-background">
-        {n}
-      </span>
-      <span className="inline-flex h-10 items-center rounded-full border border-foreground/25 px-4 text-sm text-foreground">
-        {children}
-      </span>
-    </p>
-  );
-}
+import { ArrowRight } from "lucide-react";
 
 /** Large section heading with an optional lead paragraph. */
 export function SectionHead({
-  n,
   label,
   title,
   lead,
@@ -33,8 +18,8 @@ export function SectionHead({
 }) {
   return (
     <header className={`section-head ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
-      <SectionLabel n={n} center={center}>{label}</SectionLabel>
-      <h2 id={id} className="mt-7 text-balance text-[length:clamp(2rem,min(4.6vw,8.5svh),3.375rem)] font-medium leading-[1.13] tracking-[-0.035em] text-foreground">
+      <p className="text-sm text-muted">{label}</p>
+      <h2 id={id} className="mt-3 text-balance text-[length:clamp(2rem,min(4.6vw,8.5svh),3.375rem)] font-medium leading-[1.13] tracking-[-0.035em] text-foreground">
         {title}
       </h2>
       {lead ? (
@@ -46,24 +31,22 @@ export function SectionHead({
   );
 }
 
-/** Primary call to action: sky pill with a dark round arrow. */
+/** Primary call to action: sky button with a plain arrow. */
 export function PillLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   const inner = (
     <>
-      <span className="pl-2">{children}</span>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-ink text-accent-fill transition-transform duration-200 group-hover/pill:rotate-45">
-        <ArrowUpRight size={16} aria-hidden />
-      </span>
+      <span>{children}</span>
+      <ArrowRight size={18} aria-hidden className="shrink-0 transition-transform duration-200 group-hover/pill:translate-x-0.5" />
     </>
   );
-  const cls = `group/pill inline-flex min-h-12 items-center justify-between gap-4 rounded-full bg-accent-fill py-1.5 pr-1.5 pl-4 text-base font-semibold text-accent-ink transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[0.98] ${className}`;
+  const cls = `group/pill inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-fill px-6 text-base font-semibold text-accent-ink transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[0.98] ${className}`;
   if (href.startsWith("#")) return <a href={href} className={cls}>{inner}</a>;
   return <Link href={href} className={cls}>{inner}</Link>;
 }
 
-/** Secondary call to action: outlined pill. */
+/** Secondary call to action: outlined button. */
 export function GhostLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
-  const cls = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-foreground/25 px-6 text-base font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/5 active:bg-foreground/10 ${className}`;
+  const cls = `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-foreground/25 px-6 text-base font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/5 active:bg-foreground/10 ${className}`;
   if (href.startsWith("#")) return <a href={href} className={cls}>{children}</a>;
   return <Link href={href} className={cls}>{children}</Link>;
 }

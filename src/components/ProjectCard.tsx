@@ -63,16 +63,7 @@ export default function ProjectCard({ project, onClick }: ProjectCardProps) {
             </div>
           )}
           {project.tags.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-border px-2.5 py-1 text-xs text-muted"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <p className="mt-4 text-sm text-muted">{project.tags.slice(0, 2).join(" · ")}</p>
           )}
         </div>
       </div>
