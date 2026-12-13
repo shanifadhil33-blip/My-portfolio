@@ -37,15 +37,12 @@ export default function UpworkCard() {
     <section aria-label="Upwork profile" className="upwork-band zone-dark relative pb-20 md:pb-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div
-          className="relative rounded-[28px] p-px shadow-[0_30px_80px_-30px_rgba(20,168,0,0.45)]"
-          style={{ background: "linear-gradient(135deg, rgba(20,168,0,0.85), rgba(255,255,255,0.1) 38%, rgba(255,255,255,0.05) 62%, rgba(20,168,0,0.55))" }}
+          className="relative rounded-[28px] bg-white/15 p-px shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]"
         >
           <div
             className="relative overflow-hidden rounded-[27px] px-5 py-6 sm:px-8 sm:py-8"
-            style={{ background: "radial-gradient(110% 130% at 0% 0%, rgba(20,168,0,0.24), rgba(10,14,12,0.94) 55%), #0b0f0d" }}
+            style={{ background: "radial-gradient(110% 130% at 0% 0%, rgba(255,255,255,0.07), rgba(12,12,12,0.96) 55%), #0a0a0a" }}
           >
-            <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#14a800]/25 blur-3xl" />
-            <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-[#14a800]/10 blur-3xl" />
 
             <p className="relative flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black shadow-[0_8px_22px_rgba(0,0,0,0.45),inset_0_0_0_1px_rgba(255,255,255,0.6)]">
@@ -57,7 +54,7 @@ export default function UpworkCard() {
             <div className="relative mt-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
               <div className="min-w-0">
                 <div className="flex items-center gap-4 sm:gap-5">
-                  <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-[#14a800]/70 ring-offset-2 ring-offset-[#0b0f0d] sm:h-24 sm:w-24">
+                  <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-white/70 ring-offset-2 ring-offset-[#0a0a0a] sm:h-24 sm:w-24">
                     <Image
                       src="/adhil-portrait.jpg"
                       alt="Portrait of Adhil Shanif"
@@ -100,7 +97,7 @@ export default function UpworkCard() {
                   href={UPWORK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#14a800] px-6 text-base font-medium text-white shadow-[0_8px_24px_rgba(20,168,0,0.35)] transition-[background-color,transform] duration-150 hover:bg-[#108a00] active:scale-[0.98]"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-base font-medium text-black transition-[background-color,transform] duration-150 hover:bg-[#e4e4e4] active:scale-[0.98]"
                 >
                   See all reviews on Upwork <ArrowUpRight size={18} aria-hidden />
                 </a>

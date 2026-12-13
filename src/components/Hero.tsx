@@ -16,7 +16,7 @@ export default function Hero() {
         <div className="hero-copy min-w-0 lg:col-span-7 @container">
           <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-[1.65] font-bold tracking-[0.13em] text-accent uppercase" style={{ "--d": 0 } as React.CSSProperties}>
             <span className="text-accent">Adhil Shanif</span>
-            <span aria-hidden className="h-px w-6 bg-accent/40" />
+            <span aria-hidden className="text-accent/70">·</span>
             <span>Applied AI Engineer · Dubai</span>
           </p>
 
