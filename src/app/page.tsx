@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import WhatIBuild from "@/components/WhatIBuild";
 import Work from "@/components/Work";
+import UpworkCard from "@/components/UpworkCard";
 import HowIWork from "@/components/HowIWork";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
@@ -23,6 +24,7 @@ export default function Home() {
       <Navbar />
       <main id="main" className="flex-1">
         <Hero />
+        <UpworkCard />
         <Work />
         <HowIWork />
         <WhatIBuild />
