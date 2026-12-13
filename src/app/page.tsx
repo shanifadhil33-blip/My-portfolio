@@ -8,6 +8,7 @@ import UpworkCard from "@/components/UpworkCard";
 import HowIWork from "@/components/HowIWork";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
+import AgentBrain from "@/components/AgentBrain";
 import HashScroll from "@/components/HashScroll";
 import JsonLd from "@/components/JsonLd";
 import { homeGraph } from "@/lib/schema";
@@ -25,6 +26,7 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero />
         <UpworkCard />
+        <AgentBrain />
         <Work />
         <HowIWork />
         <WhatIBuild />

@@ -4,42 +4,54 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
+import ProjectImage, { CARD_IMAGE_SIZES } from "./ProjectImage";
 import ProjectModal from "./ProjectModal";
 import type { Project } from "@/data/projects";
 
-/** One project as a quiet row: name, one line, and a way to open it. */
-function ProjectRow({ project, onOpen }: { project: Project; onOpen: () => void }) {
+/** Smaller demo card: picture first, then the name, one line and the ways to open it. */
+function SmallCard({ project, onOpen, className = "" }: { project: Project; onOpen: () => void; className?: string }) {
   const canOpen = Boolean(project.caseStudy);
   return (
-    <li id={`project-card-${project.id}`} className="grid grid-cols-1 gap-2 border-t border-border py-6 sm:grid-cols-12 sm:gap-6">
-      <h4 className="text-lg font-medium text-foreground sm:col-span-4">
-        {canOpen ? (
-          <button type="button" onClick={onOpen} className="cursor-pointer text-left underline-offset-4 hover:underline">
-            {project.title}
-          </button>
-        ) : (
-          project.title
-        )}
-      </h4>
-      <div className="sm:col-span-8">
-        <p className="text-pretty text-base leading-relaxed text-muted">{project.brief}</p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
-          {project.tags.length > 0 && <span>{project.tags.slice(0, 2).join(" · ")}</span>}
+    <article id={`project-card-${project.id}`} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface ${className}`}>
+      {project.thumbnail && (
+        <button
+          type="button"
+          onClick={onOpen}
+          disabled={!canOpen}
+          aria-label={`How ${project.title} works`}
+          className="block aspect-[16/10] w-full shrink-0 cursor-pointer overflow-hidden border-b border-border bg-[#f6f5f3]"
+        >
+          <ProjectImage
+            src={project.thumbnail}
+            alt={project.thumbnailAlt ?? `${project.title} screenshot`}
+            sizes={CARD_IMAGE_SIZES}
+            className="block h-full w-full object-cover object-top"
+          />
+        </button>
+      )}
+      <div className="flex min-w-0 flex-grow flex-col p-5">
+        <h4 className="text-lg font-medium text-foreground">{project.title}</h4>
+        <p className="mt-2 line-clamp-3 text-pretty text-base leading-relaxed text-muted">{project.brief}</p>
+        {project.tags.length > 0 && <p className="mt-3 text-sm text-muted">{project.tags.slice(0, 2).join(" · ")}</p>}
+        <p className="mt-auto flex flex-wrap items-center gap-x-5 pt-3 text-sm">
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:text-accent-hover">
               Open the app <ArrowUpRight size={14} aria-hidden />
             </a>
           )}
           {canOpen && (
-            <button type="button" onClick={onOpen} className="inline-flex min-h-11 cursor-pointer items-center font-medium text-foreground hover:underline underline-offset-4">
+            <button type="button" onClick={onOpen} className="inline-flex min-h-11 cursor-pointer items-center font-medium text-foreground underline-offset-4 hover:underline">
               How it works
             </button>
           )}
         </p>
       </div>
-    </li>
+    </article>
   );
 }
+
+/** Column spans on wide screens, so the grid reads 7+5, 4+4+4, 6+6, 4+4+4 instead of identical cards. */
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-6", "lg:col-span-6", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -64,11 +76,18 @@ export default function Projects() {
           />
         </div>
 
-        <ul className="mt-10 border-b border-border">
-          {rest.map((project) => (
-            <ProjectRow key={project.id} project={project} onOpen={() => setSelectedProject(project)} />
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+          {rest.map((project, i) => (
+            <SmallCard
+              key={project.id}
+              project={project}
+              className={SPANS.at(i) ?? "lg:col-span-4"}
+              onOpen={() => {
+                if (project.caseStudy) setSelectedProject(project);
+              }}
+            />
           ))}
-        </ul>
+        </div>
       </div>
 
       <div className="zone-dark contents">

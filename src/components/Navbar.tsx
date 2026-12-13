@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
+  { label: "AI agents", href: "#agents" },
   { label: "Work", href: "#work" },
   { label: "How I work", href: "#how-i-work" },
   { label: "What I build", href: "#services" },
