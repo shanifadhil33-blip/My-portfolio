@@ -3,10 +3,10 @@ import type { Project } from "@/data/projects";
 export const clientProjects: Project[] = [
   {
     id: "recommendation-platform",
-    title: "Multi-tenant recommendation platform",
+    title: "Multi tenant recommendation platform",
     brief:
       "One codebase that runs many branded comparison sites, each configured and published from an admin panel instead of a new build.",
-    tags: ["Row level security", "Multi-tenant", "Admin workflows"],
+    tags: ["Row level security", "Multi tenant", "Admin workflows"],
     hideMedia: true,
     owned: "Database architecture, tenant isolation, admin and publishing workflows, deployment.",
     caseStudy: {

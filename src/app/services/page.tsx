@@ -19,10 +19,10 @@ export const metadata: Metadata = {
 };
 
 const evidence = [
-  { title: "Multi-tenant recommendation platform", detail: "Client work: Postgres schema with row level security, admin publishing workflow, deployment.", href: "/#client-work" },
-  { title: "Groundwork", detail: "Operations app for maintenance companies with role-based screens, spoken job reports and 22 languages.", href: "/#projects" },
+  { title: "Multi tenant recommendation platform", detail: "Client work: Postgres schema with row level security, admin publishing workflow, deployment.", href: "/#client-work" },
+  { title: "Groundwork", detail: "Operations app for maintenance companies with role based screens, spoken job reports and 22 languages.", href: "/#projects" },
   { title: "Reclaim and EOB Reader", detail: "Document AI: extraction from insurance PDFs, human review, letter drafting and CSV export.", href: "/#projects" },
-  { title: "DocTalk", detail: "Retrieval with pgvector and page-level citations over uploaded PDFs.", href: "/#projects" },
+  { title: "DocTalk", detail: "Retrieval with pgvector and page level citations over uploaded PDFs.", href: "/#projects" },
 ];
 
 const limits = [

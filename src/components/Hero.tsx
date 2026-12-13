@@ -5,7 +5,7 @@ import { GhostLink, PillLink } from "./ui";
 
 const proof = [
   { label: "AI features in production" },
-  { label: "Multi-tenant SaaS delivered" },
+  { label: "Multi tenant SaaS delivered" },
   { label: "Database to deployment" },
 ];
 
