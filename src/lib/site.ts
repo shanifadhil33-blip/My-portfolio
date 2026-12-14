@@ -9,6 +9,7 @@ export const EMAIL = "shanifadhil33@gmail.com";
 export const UPWORK_URL =
   "https://www.upwork.com/freelancers/~01cdd13e31bc19479c";
 
+export const X_URL = "https://x.com/adhilbuilds";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/adhil-shanif-83a233358";
 
 export const WHATSAPP_URL = "https://wa.me/971504874729";
