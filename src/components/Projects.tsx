@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
-import ProjectImage, { CARD_IMAGE_SIZES } from "./ProjectImage";
+import ProjectImage from "./ProjectImage";
 
 /** Asks for a large enough file for each card width, so screenshots stay sharp. */
 const SMALL_CARD_SIZES = "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 36px), 400px";
