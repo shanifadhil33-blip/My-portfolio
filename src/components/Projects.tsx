@@ -5,6 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectImage, { CARD_IMAGE_SIZES } from "./ProjectImage";
+
+/** Asks for a large enough file for each card width, so screenshots stay sharp. */
+const SMALL_CARD_SIZES = "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 36px), 400px";
 import ProjectModal from "./ProjectModal";
 import type { Project } from "@/data/projects";
 
@@ -24,7 +27,7 @@ function SmallCard({ project, onOpen, className = "" }: { project: Project; onOp
           <ProjectImage
             src={project.thumbnail}
             alt={project.thumbnailAlt ?? `${project.title} screenshot`}
-            sizes={CARD_IMAGE_SIZES}
+            sizes={SMALL_CARD_SIZES}
             className="block h-full w-full object-cover object-top"
           />
         </button>
@@ -51,7 +54,8 @@ function SmallCard({ project, onOpen, className = "" }: { project: Project; onOp
 }
 
 /** Column spans on wide screens, so the grid reads 7+5, 4+4+4, 6+6, 4+4+4 instead of identical cards. */
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-6", "lg:col-span-6", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+// Two rows of three, then a row of four smaller cards, so no card is stretched past its screenshot.
+const SPANS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3"];
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
