@@ -13,10 +13,19 @@ const brain = [
 
 const agents = ["Claude Duet", "Metamuse", "Grokbot", "OpenAI Dots"];
 
-const outcomes = [
-  { title: "Hours back", text: "Routine work gets done on its own, inside your apps and sites.", key: false, Icon: Clock },
-  { title: "New revenue", text: "Customers who are due back or drifting away get spotted, with the follow-up drafted.", key: true, Icon: TrendingUp },
-  { title: "Your yes", text: "Risky steps wait for a person. Nothing goes out without you.", key: false, Icon: ShieldCheck },
+const actions = [
+  "Predict what customers will need next",
+  "Spot who is ready to buy again",
+  "Personalise offers and service",
+  "Test new ideas cheaply",
+  "Scale what your best people know",
+];
+
+const newMoney = ["New products", "New customers", "New markets", "Higher margins", "New revenue streams"];
+
+const basics = [
+  { title: "Hours back", text: "Routine work gets done on its own, inside your apps and sites.", Icon: Clock },
+  { title: "Your yes", text: "Risky steps wait for a person. Nothing goes out without you.", Icon: ShieldCheck },
 ];
 
 const approvals = [
@@ -69,7 +78,7 @@ export default function AgentBrain() {
         {/* Diagram */}
         <figure className="mt-14 rounded-2xl border border-border bg-[#f6f8fa] p-4 sm:p-6 md:p-8" aria-labelledby="agents-diagram-caption">
           <figcaption id="agents-diagram-caption" className="sr-only">
-            Your business data feeds one company brain. Claude Duet, Metamuse, Grokbot and OpenAI Dots all work from that brain. The result is hours back, new revenue, and risky steps that wait for your yes. Your fixes go back into the brain as new rules.
+            Your business data feeds one company brain. Claude Duet, Metamuse, Grokbot and OpenAI Dots all work from that brain. They use it to predict what customers need, spot who is ready to buy again, personalise offers, test ideas cheaply and scale what your best people know. That leads to new products, new customers, new markets, higher margins and new revenue streams, plus hours back, with risky steps waiting for your yes. Your fixes go back into the brain as new rules.
           </figcaption>
 
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)] lg:items-stretch lg:gap-4">
@@ -118,28 +127,60 @@ export default function AgentBrain() {
             </div>
           </div>
 
-          {/* What comes out */}
-          <div className="mt-6 border-t border-border pt-6">
-            <p className="text-sm font-semibold text-foreground">What comes out</p>
-            <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
-              {outcomes.map((o) => (
-                <li
-                  key={o.title}
-                  className={`rounded-xl p-5 ${o.key ? "border-2 border-accent bg-[#eaf4fa]" : "border border-border bg-surface"}`}
-                >
+          {/* Row 1 to row 2 */}
+          <div className="flex justify-center py-3" aria-hidden>
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-border bg-surface text-muted">
+              <ArrowDown size={16} />
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-4">
+            {/* 4. What the agents do with it */}
+            <div className="rounded-xl border border-border bg-surface p-5 shadow-[0_6px_20px_-12px_rgba(7,18,28,0.18)]">
+              <StepTitle n={4}>What the agents do with it</StepTitle>
+              <ul className="mt-4 space-y-2">
+                {actions.map((k) => (
+                  <li key={k} className="rounded-lg bg-[#f1f4f7] px-3 py-2 text-[15px] text-foreground">
+                    {k}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <Joiner />
+
+            {/* 5. Where new money comes from */}
+            <div className="rounded-xl border-2 border-accent bg-[#eaf4fa] p-5 shadow-[0_10px_28px_-14px_rgba(2,111,169,0.35)]">
+              <StepTitle n={5}>Where new money comes from</StepTitle>
+              <ul className="mt-4 space-y-2">
+                {newMoney.map((m) => (
+                  <li key={m} className="flex items-center gap-2.5 rounded-lg bg-surface px-3 py-2 text-[15px] font-medium text-foreground">
+                    <TrendingUp size={16} className="shrink-0 text-accent" aria-hidden />
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Plus the basics */}
+            <div className="mt-3 flex flex-col gap-3 lg:mt-0 lg:pl-4">
+              <p className="text-sm font-semibold text-foreground">And every day</p>
+              {basics.map((o) => (
+                <div key={o.title} className="flex-1 rounded-xl border border-border bg-surface p-5">
                   <p className="flex items-center gap-2 text-base font-semibold text-foreground">
-                    <o.Icon size={18} className={o.key ? "text-accent" : "text-muted"} aria-hidden />
+                    <o.Icon size={18} className="text-muted" aria-hidden />
                     {o.title}
                   </p>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{o.text}</p>
-                </li>
+                </div>
               ))}
-            </ul>
-            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-              <RotateCcw size={15} aria-hidden className="shrink-0" />
-              Your fixes go back into the brain as new rules, so the next round comes out your way.
-            </p>
+            </div>
           </div>
+
+          <p className="mt-5 flex items-center gap-2 text-sm text-muted">
+            <RotateCcw size={15} aria-hidden className="shrink-0" />
+            Your fixes go back into the brain as new rules, so the next round comes out your way.
+          </p>
         </figure>
 
         {/* The words */}
@@ -147,7 +188,7 @@ export default function AgentBrain() {
           <div>
             <h3 className="text-xl font-semibold text-foreground">It finds money, not just time</h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-muted">
-              Most AI work stops at saving hours. The bigger win is already sitting in your customer records and internal data: who is due back, who is drifting away, what they bought before. The agents read that and get the follow-up ready. Day to day I analyse retention data and build AI agents that act on it.
+              Most AI work stops at saving hours. The bigger win is already sitting in your customer records and internal data: who is due back, who is drifting away, what they bought before. The agents read that, get the follow-up ready, and point to new products, customers and markets worth testing. Day to day I analyse retention data and build AI agents that act on it.
             </p>
           </div>
           <div>
