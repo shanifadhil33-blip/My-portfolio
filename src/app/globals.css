@@ -51,6 +51,9 @@
    No glows, colour clouds, rings or top hairlines. */
 section.zone-light { background: #efefef; }
 section.zone-dark { background: #000000; }
+/* A near-white band for sections that should read clean and bright (agent brain, Dec 16 2026). */
+.zone-white { --background: #ffffff; --surface: #ffffff; --border: #e3e8ee; }
+section.zone-white { background: #ffffff; border-top: 1px solid #e3e8ee; border-bottom: 1px solid #e3e8ee; }
 /* A lifted dark band, so dark sections that follow each other still read as separate parts. */
 .zone-raised { --background: #0d1620; --surface: #111b25; --border: #243240; }
 section.zone-raised { background: #0d1620; border-top: 1px solid #1c2833; }
