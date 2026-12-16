@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Check, RotateCcw } from "lucide-react";
+import { ArrowDown, ArrowRight, Clock, RotateCcw, ShieldCheck, TrendingUp } from "lucide-react";
 import { PillLink, SectionHead } from "./ui";
 
 const known = ["Customer records", "Past orders and visits", "Internal data and reports", "Prices and policies"];
@@ -6,7 +6,7 @@ const known = ["Customer records", "Past orders and visits", "Internal data and 
 const brain = [
   { name: "Skills", detail: "How each job is done" },
   { name: "Build knowledge", detail: "How we build and ship" },
-  { name: "Company knowledge", detail: "Products, prices, decisions" },
+  { name: "Company knowledge", detail: "Products and prices" },
   { name: "Rules", detail: "What each agent may touch" },
   { name: "Memory", detail: "What was learned last time" },
 ];
@@ -14,9 +14,9 @@ const brain = [
 const agents = ["Claude Duet", "Metamuse", "Grokbot", "OpenAI Dots"];
 
 const outcomes = [
-  { title: "Hours back", text: "Routine work gets done on its own, inside your apps and sites.", key: false },
-  { title: "New revenue", text: "Customers who are due back or drifting away get spotted, with the follow-up drafted.", key: true },
-  { title: "Your yes", text: "Risky steps wait for a person. Nothing goes out without you.", key: false },
+  { title: "Hours back", text: "Routine work gets done on its own, inside your apps and sites.", key: false, Icon: Clock },
+  { title: "New revenue", text: "Customers who are due back or drifting away get spotted, with the follow-up drafted.", key: true, Icon: TrendingUp },
+  { title: "Your yes", text: "Risky steps wait for a person. Nothing goes out without you.", key: false, Icon: ShieldCheck },
 ];
 
 const approvals = [
@@ -128,7 +128,7 @@ export default function AgentBrain() {
                   className={`rounded-xl p-5 ${o.key ? "border-2 border-accent bg-[#eaf4fa]" : "border border-border bg-surface"}`}
                 >
                   <p className="flex items-center gap-2 text-base font-semibold text-foreground">
-                    <Check size={18} className={o.key ? "text-accent" : "text-muted"} aria-hidden />
+                    <o.Icon size={18} className={o.key ? "text-accent" : "text-muted"} aria-hidden />
                     {o.title}
                   </p>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{o.text}</p>
