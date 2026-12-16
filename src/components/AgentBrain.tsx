@@ -14,11 +14,11 @@ const brain = [
 const agents = ["Claude Duet", "Metamuse", "Grokbot", "OpenAI Dots"];
 
 const actions = [
-  "Predict what customers need next",
+  "Predict what customers need",
   "Spot who is ready to buy again",
   "Personalise offers and service",
   "Test new ideas cheaply",
-  "Scale what your best people know",
+  "Scale your team's know-how",
 ];
 
 const newMoney = ["New products", "New customers", "New markets", "Higher margins", "New revenue streams"];
