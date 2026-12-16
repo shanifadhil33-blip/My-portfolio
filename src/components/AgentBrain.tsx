@@ -14,7 +14,7 @@ const brain = [
 const agents = ["Claude Duet", "Metamuse", "Grokbot", "OpenAI Dots"];
 
 const actions = [
-  "Predict what customers will need next",
+  "Predict what customers need next",
   "Spot who is ready to buy again",
   "Personalise offers and service",
   "Test new ideas cheaply",
@@ -128,13 +128,14 @@ export default function AgentBrain() {
           </div>
 
           {/* Row 1 to row 2 */}
-          <div className="flex justify-center py-3" aria-hidden>
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-border bg-surface text-muted">
-              <ArrowDown size={16} />
-            </span>
-          </div>
+          <p className="my-5 flex items-center gap-3 text-sm font-medium text-muted">
+            <span className="h-px flex-1 bg-border" aria-hidden />
+            <ArrowDown size={15} aria-hidden className="shrink-0" />
+            Then the agents put it to work
+            <span className="h-px flex-1 bg-border" aria-hidden />
+          </p>
 
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-stretch lg:gap-4">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)] lg:items-stretch lg:gap-4">
             {/* 4. What the agents do with it */}
             <div className="rounded-xl border border-border bg-surface p-5 shadow-[0_6px_20px_-12px_rgba(7,18,28,0.18)]">
               <StepTitle n={4}>What the agents do with it</StepTitle>
@@ -162,8 +163,11 @@ export default function AgentBrain() {
               </ul>
             </div>
 
+            {/* Spacer keeps the columns lined up with the row above */}
+            <div className="hidden w-9 lg:block" aria-hidden />
+
             {/* Plus the basics */}
-            <div className="mt-3 flex flex-col gap-3 lg:mt-0 lg:pl-4">
+            <div className="mt-3 flex flex-col gap-3 lg:mt-0">
               <p className="text-sm font-semibold text-foreground">And every day</p>
               {basics.map((o) => (
                 <div key={o.title} className="flex-1 rounded-xl border border-border bg-surface p-5">
