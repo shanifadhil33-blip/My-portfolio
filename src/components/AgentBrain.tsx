@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Clock, RotateCcw, ShieldCheck, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowRight, Bot, Clock, Crown, Hammer, Megaphone, PenLine, RotateCcw, ShieldCheck, TrendingUp, Workflow } from "lucide-react";
 import { PillLink, SectionHead } from "./ui";
 
 const known = ["Customer records", "Past orders and visits", "Internal data and reports", "Prices and policies"];
@@ -13,11 +13,23 @@ const brain = [
   { name: "Memory", detail: "What was learned last time" },
 ];
 
-const agents = ["Claude Duet", "Metamuse", "Grokbot", "OpenAI Dots"];
+const specialists = [
+  { name: "Operations and reporting", Icon: Workflow },
+  { name: "Sales and outreach", Icon: Megaphone },
+  { name: "Content and social", Icon: PenLine },
+  { name: "Builds and tools", Icon: Hammer },
+];
+
+const platforms = [
+  { when: "Already on ChatGPT", name: "OpenAI Dots", text: "Built on your existing ChatGPT subscription." },
+  { when: "Already on Claude", name: "Claude Duet", text: "Built on your existing Claude subscription." },
+  { when: "Starting fresh", name: "Grok Bot", text: "Full multi agent setup with no prior AI subscription." },
+  { when: "Small team, no AI budget", name: "Meta Muse", text: "Start with the free plan and grow from there." },
+];
 
 const outcomes = [
   { title: "Hours back", text: "Routine work gets done on its own, inside your apps and sites.", key: false, Icon: Clock },
-  { title: "New revenue", text: "Customers who are due back or drifting away get spotted, with the follow-up drafted.", key: true, Icon: TrendingUp },
+  { title: "New revenue", text: "Customers who are due back or drifting away get spotted, with the follow up drafted.", key: true, Icon: TrendingUp },
   { title: "Your yes", text: "Risky steps wait for a person. Nothing goes out without you.", key: false, Icon: ShieldCheck },
 ];
 
@@ -71,7 +83,7 @@ export default function AgentBrain() {
         {/* Diagram */}
         <figure className="mt-14 rounded-2xl border border-border bg-[#f6f8fa] p-4 sm:p-6 md:p-8" aria-labelledby="agents-diagram-caption">
           <figcaption id="agents-diagram-caption" className="sr-only">
-            Your business data feeds one company brain, and can open up new products, new customers, new markets, higher margins and new revenue streams. Claude Duet, Metamuse, Grokbot and OpenAI Dots all work from that brain. The result is hours back, new revenue, and risky steps that wait for your yes. Your fixes go back into the brain as new rules.
+            Your business data feeds one company brain, and can open up new products, new customers, new markets, higher margins and new revenue streams. A manager agent and specialist agents work from that brain. The same setup runs on the AI platform the company already uses. The result is hours back, new revenue, and risky steps that wait for your yes. Your fixes go back into the brain as new rules.
           </figcaption>
 
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)] lg:items-stretch lg:gap-4">
@@ -121,15 +133,22 @@ export default function AgentBrain() {
             {/* 3. The agents */}
             <div className="rounded-xl border border-border bg-surface p-5 shadow-[0_6px_20px_-12px_rgba(7,18,28,0.18)]">
               <StepTitle n={3}>Agents that act on it</StepTitle>
-              <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
-                {agents.map((a) => (
-                  <li key={a} className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2 text-[15px] font-medium text-foreground">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />
-                    {a}
+              <div className="mt-4 rounded-lg border-2 border-accent bg-[#eaf4fa] px-3 py-2.5">
+                <p className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
+                  <Crown size={16} className="shrink-0 text-accent" aria-hidden />
+                  Manager agent
+                </p>
+                <p className="mt-0.5 pl-6 text-sm text-muted">Coordinates the team and reports to you</p>
+              </div>
+              <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                {specialists.map((a) => (
+                  <li key={a.name} className="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2 text-[15px] font-medium text-foreground">
+                    <a.Icon size={16} className="shrink-0 text-accent" aria-hidden />
+                    {a.name}
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-sm text-muted">Each has its own workspace and tools.</p>
+              <p className="mt-3 text-sm text-muted">One main agent coordinates specialist agents, each with its own workspace and tools.</p>
             </div>
           </div>
 
@@ -162,13 +181,13 @@ export default function AgentBrain() {
           <div>
             <h3 className="text-xl font-semibold text-foreground">It finds money, not just time</h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-muted">
-              Most AI work stops at saving hours. The bigger win is already sitting in your customer records and internal data: who is due back, who is drifting away, what they bought before. The agents read that, get the follow-up ready, and point to new products, customers and markets worth testing. Day to day I analyse retention data and build AI agents that act on it.
+              Most AI work stops at saving hours. The bigger win is already sitting in your customer records and internal data: who is due back, who is drifting away, what they bought before. The agents read that, get the follow up ready, and point to new products, customers and markets worth testing. Day to day I analyse retention data and build AI agents that act on it.
             </p>
           </div>
           <div>
             <h3 className="text-xl font-semibold text-foreground">You talk, the agents do the clicking</h3>
             <p className="mt-3 text-pretty text-base leading-relaxed text-muted">
-              Each agent has its own workspace, sign-ins and specialist tools, and they all share the same company accounts, documents and brain. You ask in plain words and the work gets done inside your sites and apps. Nobody clicks through screens to do repetitive digital work.
+              Each agent has its own workspace, logins and specialist tools, and they all share the same company accounts, documents and brain. You ask in plain words and the work gets done inside your sites and apps. Nobody clicks through screens to do repetitive digital work.
             </p>
           </div>
           <div>
@@ -194,9 +213,31 @@ export default function AgentBrain() {
           </ul>
         </div>
 
+        {/* Platforms */}
+        <div className="mt-12">
+          <h3 className="text-xl font-semibold text-foreground">Built on the AI you already have</h3>
+          <p className="mt-2 max-w-2xl text-pretty text-base leading-relaxed text-muted">
+            You do not need four subscriptions. I set the same brain up on whichever platform fits your company&apos;s current plan and budget.
+          </p>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {platforms.map((p) => (
+              <li key={p.name} className="flex flex-col rounded-xl border border-border bg-surface p-5 shadow-[0_6px_20px_-12px_rgba(7,18,28,0.18)]">
+                <p className="text-sm font-medium text-muted">{p.when}</p>
+                <p className="mt-2 flex items-center gap-2 text-lg font-semibold text-foreground">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#eaf4fa] text-accent" aria-hidden>
+                    <Bot size={18} />
+                  </span>
+                  {p.name}
+                </p>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl text-pretty text-base leading-relaxed text-foreground">
-            I run this myself every day. Claude Duet, Metamuse, Grokbot and OpenAI Dots all work from one brain folder. I can set the same thing up for your company.
+            I run this myself every day from one shared brain folder. I can set the same system up for your company on the platform that fits your plan and budget.
           </p>
           <PillLink href="/brief?type=business" className="shrink-0">Set this up for my company</PillLink>
         </div>
