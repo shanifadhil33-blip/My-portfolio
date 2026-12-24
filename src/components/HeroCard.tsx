@@ -97,13 +97,13 @@ export default function HeroCard() {
   }
 
   return (
-    <div className="hero-man">
+    <div className="hero-man" data-back={showingBack}>
       <p className="man-note man-role">
         <b>Adhil Shanif</b>
-        Applied AI Engineer · Dubai
+        Applied AI <span>Engineer · Dubai</span>
       </p>
       <p className={`man-note man-hint ${hinted ? "opacity-100" : "opacity-70"}`}>
-        <MoveHorizontal size={16} aria-hidden /> Swipe or tap to flip
+        <MoveHorizontal size={16} aria-hidden /> Swipe or <span>tap to flip</span>
       </p>
       <div
         className="hero-coin coin-scene relative w-full select-none"

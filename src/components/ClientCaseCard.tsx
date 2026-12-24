@@ -34,8 +34,8 @@ export default function ClientCaseCard({ study, shape }: { study: ClientCaseStud
         <h3 id={titleId}>{study.title}</h3>
         <p className="client-case-summary piece-text">{study.summary}</p>
         <p className="mt-3 text-[15px] text-muted">{study.stack.slice(0, 2).join(" · ")}</p>
-        <p className="mt-2 flex min-h-11 items-center" aria-hidden="true">
-          <span className="stitch-link font-semibold">Open</span>
+        <p className="mt-2" aria-hidden="true">
+          <span className="stitch-link inline-flex min-h-11 items-center font-semibold text-foreground">Open</span>
         </p>
       </div>
       <button
