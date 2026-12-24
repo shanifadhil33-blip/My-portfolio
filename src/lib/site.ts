@@ -18,7 +18,7 @@ export const GITHUB_URL = "https://github.com/shanifadhil33-blip";
 
 export const ROLE = "Applied AI Engineer";
 
-export const HEADLINE = "I build the software your business can't find";
+export const HEADLINE = "Tell me how your business works. I'll build the software for it.";
 
 export const SUBHEADLINE =
   "You know your business and what the tool should do. I design it, build it and put it live, and the code and accounts are yours from day one.";
