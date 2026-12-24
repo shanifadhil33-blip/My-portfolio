@@ -29,6 +29,7 @@ export function OgCard() {
         <div
           style={{
             marginTop: 28,
+            maxWidth: 590,
             fontSize: 78,
             fontWeight: 700,
             color: "#eef2f6",
