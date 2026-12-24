@@ -15,16 +15,17 @@ export function OgCard() {
         width: "100%",
         height: "100%",
         display: "flex",
-        backgroundColor: "#05070a",
-        backgroundImage: "radial-gradient(circle at 85% 0%, rgba(14,116,144,0.45), rgba(5,7,10,0) 55%)",
+        backgroundColor: "#25427f",
+        backgroundImage: "linear-gradient(115deg, #1b3164 0%, #2f56a4 48%, #1d3568 100%)",
+        borderBottom: "26px solid #f5cf45",
         padding: "64px 72px",
         alignItems: "center",
         justifyContent: "space-between",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", width: 720 }}>
-        <div style={{ display: "flex", alignItems: "center", fontSize: 24, color: "#38bdf8", letterSpacing: "0.12em" }}>
-          ADHIL SHANIF
+        <div style={{ display: "flex", alignItems: "center", fontSize: 28, fontWeight: 700, color: "#182c59", backgroundColor: "#f7f9fc", padding: "10px 24px", alignSelf: "flex-start" }}>
+          Adhil Shanif
         </div>
         <div
           style={{
@@ -39,7 +40,7 @@ export function OgCard() {
         >
           {HEADLINE}
         </div>
-        <div style={{ marginTop: 32, fontSize: 30, color: "#93a0ae", lineHeight: 1.35 }}>
+        <div style={{ marginTop: 32, fontSize: 30, color: "#d3ddef", lineHeight: 1.35 }}>
           {`${ROLE} · Dubai`}
         </div>
       </div>
@@ -49,7 +50,7 @@ export function OgCard() {
         alt=""
         width={300}
         height={375}
-        style={{ borderRadius: 28, objectFit: "cover", border: "1px solid rgba(255,255,255,0.12)" }}
+        style={{ borderRadius: 4, objectFit: "cover", border: "1px solid rgba(255,255,255,0.12)" }}
       />
     </div>
   );

@@ -37,7 +37,7 @@ export default function ServicesPage() {
     <>
       <JsonLd data={servicesGraph(DESCRIPTION)} />
       <main id="main" className="page-enter flex-1">
-        <section className="zone-light px-5 pt-8 pb-14 sm:px-6 md:pb-20">
+        <section className="zone-light paper px-5 pt-8 pb-14 sm:px-6 md:pb-20">
           <div className="mx-auto max-w-6xl">
             <nav aria-label="Breadcrumb" className="rise">
               <ol className="flex min-h-11 items-center gap-2 text-sm text-muted">
@@ -59,7 +59,7 @@ export default function ServicesPage() {
                 <ul className="flex flex-wrap gap-2 lg:justify-end">
                   {stages.map((st) => (
                     <li key={st.number}>
-                      <a href={`#stage-${st.number}`} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm text-foreground hover:border-foreground/30">
+                      <a href={`#stage-${st.number}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-sm text-foreground hover:border-foreground/30">
                         <span className="font-mono text-xs text-accent">{st.number}</span> {st.title}
                       </a>
                     </li>
@@ -70,13 +70,13 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section aria-labelledby="who-title" className="zone-dark px-5 py-20 sm:px-6 md:py-28">
+        <section aria-labelledby="who-title" className="zone-dark weave px-5 py-20 sm:px-6 md:py-28">
           <div className="mx-auto max-w-6xl">
             <h2 id="who-title" className="text-3xl font-semibold tracking-tight text-foreground">Who these services are for</h2>
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
               {audiences.map((a) => (
                 <div key={a.id} className="rounded-2xl border border-border bg-surface p-7">
-                  <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">{a.who}</p>
+                  <p className="text-sm font-semibold text-accent">{a.who}</p>
                   <h3 className="mt-4 text-xl font-semibold leading-snug tracking-tight text-foreground">{a.heading}</h3>
                   <ul className="mt-4 space-y-2 text-base leading-relaxed text-muted">
                     {a.needs.map((n) => (
@@ -89,7 +89,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section aria-labelledby="stages-title" className="zone-light px-5 py-20 sm:px-6 md:py-28">
+        <section aria-labelledby="stages-title" className="zone-light paper px-5 py-20 sm:px-6 md:py-28">
           <div className="mx-auto max-w-6xl">
             <h2 id="stages-title" className="max-w-3xl text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               What each stage of a project can include
@@ -132,7 +132,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section aria-labelledby="evidence-title" className="zone-dark px-5 py-20 sm:px-6 md:py-28">
+        <section aria-labelledby="evidence-title" className="zone-dark weave px-5 py-20 sm:px-6 md:py-28">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 lg:grid-cols-2">
             <div>
               <h2 id="evidence-title" className="text-3xl font-semibold tracking-tight text-foreground">Delivered work behind these services</h2>
@@ -164,7 +164,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="zone-light px-5 py-20 sm:px-6 md:py-28">
+        <section className="zone-light paper px-5 py-20 sm:px-6 md:py-28">
           <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Tell me what you need built</h2>

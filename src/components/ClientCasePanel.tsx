@@ -176,7 +176,7 @@ export default function ClientCasePanel({
     <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
       <div
         ref={backdropRef}
-        className="absolute inset-0 cursor-pointer bg-black/45"
+        className="absolute inset-0 cursor-pointer bg-[#0d1831]/70"
         onClick={() => requestClose(false)}
         aria-label="Close"
       />
@@ -187,7 +187,7 @@ export default function ClientCasePanel({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="case-glass zone-dark relative flex h-[calc(100dvh-0.5rem)] w-full max-w-full flex-col overflow-hidden rounded-t-3xl focus:outline-none focus-visible:outline-none sm:h-auto sm:max-h-[min(40rem,calc(100dvh-3rem))] sm:w-[min(40rem,100%)] sm:rounded-3xl"
+        className="zone-light relative shadow-2xl flex h-[calc(100dvh-0.5rem)] w-full max-w-full flex-col overflow-hidden rounded-t-3xl focus:outline-none focus-visible:outline-none sm:h-auto sm:max-h-[min(40rem,calc(100dvh-3rem))] sm:w-[min(40rem,100%)] sm:rounded-3xl"
       >
         <div className="sheet-handle" data-sheet-grab="" aria-hidden="true">
           <span className="h-1 w-9 rounded-full bg-foreground/30" />
@@ -219,7 +219,7 @@ export default function ClientCasePanel({
                 id={`case-tab-${study.id}-${index}`}
                 aria-selected={index === tab}
                 aria-controls={panelBodyId}
-                className={`inline-flex min-h-11 items-center rounded-full border px-3 text-left text-sm transition-colors duration-150 ${
+                className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-left text-sm transition-colors duration-150 ${
                   index === tab
                     ? "border-foreground/50 text-foreground"
                     : "border-foreground/15 text-muted hover:border-foreground/30 hover:text-foreground"

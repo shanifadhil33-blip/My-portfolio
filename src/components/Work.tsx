@@ -1,22 +1,29 @@
 import ClientWork from "./ClientWork";
+import Reviews from "./Reviews";
+import UpworkCard from "./UpworkCard";
 import { SectionHead } from "./ui";
 
-/** Client projects and reviews. The demos follow in Demos, after the agent brain section. */
+/** Upwork label, client projects and reviews. The demos follow in Demos, after the agent brain section. */
 export default function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="zone-light relative px-5 py-24 sm:px-6 md:py-36">
-      <div className="mx-auto max-w-6xl">
-        <SectionHead
-          id="work-title"
-          n="01"
-          label="Work"
-          title="Projects I have shipped"
-          lead="Client work first, with details anonymised, then demos and personal builds you can open and try."
-        />
-        <div className="mt-16 md:mt-20">
+    <>
+      <section aria-labelledby="work-title" className="zone-light paper work-paper relative px-5 pb-20 sm:px-6 md:pb-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="work-head">
+            <UpworkCard />
+            <div id="work" className="work-title">
+              <SectionHead
+                id="work-title"
+                label="Work"
+                title="Projects I have shipped"
+                lead="Client work first, with details anonymised, then demos and personal builds you can open and try."
+              />
+            </div>
+          </div>
           <ClientWork />
         </div>
-      </div>
-    </section>
+      </section>
+      <Reviews />
+    </>
   );
 }

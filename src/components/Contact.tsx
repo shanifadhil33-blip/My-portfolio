@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL, UPWORK_URL, WHATSAPP_URL, X_URL, mailtoHref } from "@/lib/site";
+import Cloth from "./Cloth";
+import WovenLabel from "./WovenLabel";
 import { GithubIcon, PillLink, SectionHead } from "./ui";
 
 const contactCards = [
@@ -75,50 +77,47 @@ const footerLinks = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="zone-dark glow relative px-5 pt-24 pb-10 sm:px-6 md:pt-36">
-      <div className="mx-auto max-w-6xl">
-        <div className="contact-layout grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-0">
-          <div className="order-1 lg:col-span-6">
-            <SectionHead
-              id="contact-title"
-              n="05"
-              label="Contact"
-              title="Tell me what you need built"
-              lead="WhatsApp and email are the main ways to reach me. The brief form is optional if you would rather write it out. I reply within 24 hours."
-            />
-          </div>
+    <section id="contact" aria-labelledby="contact-title" className="zone-dark weave relative overflow-clip px-5 pt-24 pb-10 sm:px-6 md:pt-32">
+      <Cloth />
+      <div className="relative mx-auto max-w-6xl">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-20">
+          <SectionHead
+            id="contact-title"
+            label="Contact"
+            title="Tell me what you need built"
+            lead="WhatsApp and email are the main ways to reach me. The brief form is optional if you would rather write it out. I reply within 24 hours."
+          />
 
-          <div className="order-3 lg:col-span-6 lg:row-start-2 lg:mt-10">
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <PillLink href="/brief">Discuss a project</PillLink>
-            </div>
-            <p className="mt-8 flex items-center gap-2.5 text-muted">
+          <div className="slip zone-light">
+            <ul className="slip-lines">
+              {contactCards.map(({ label, href, logo }) => (
+                <li key={label}>
+                  <a
+                    href={label === "Email" ? mailtoHref("Project enquiry") : href}
+                    target={label === "Email" ? undefined : "_blank"}
+                    rel={label === "Email" ? undefined : "noopener noreferrer"}
+                  >
+                    {logo}
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 flex items-center gap-2.5 text-muted">
               <Mail size={16} aria-hidden />
-              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center break-all text-base text-accent hover:text-accent-hover">
+              <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center break-all text-base font-medium text-accent hover:text-accent-hover">
                 {EMAIL}
               </a>
             </p>
+            <PillLink href="/brief" className="mt-4 w-full">Discuss a project</PillLink>
           </div>
-
-          <ul className="contact-links order-2 flex flex-col gap-3 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-20">
-            {contactCards.map(({ label, href, logo }) => (
-              <li key={label}>
-                <a
-                  href={label === "Email" ? mailtoHref("Project enquiry") : href}
-                  target={label === "Email" ? undefined : "_blank"}
-                  rel={label === "Email" ? undefined : "noopener noreferrer"}
-                  className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-base font-medium text-foreground transition-[background-color,border-color,transform] duration-200 ease-out hover:border-foreground/30 active:scale-[0.99]"
-                >
-                  {logo}
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <footer className="mt-24 flex flex-col gap-6 border-t border-border pt-8 md:mt-32 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-muted">© {new Date().getFullYear()} Adhil Shanif, Dubai. Applied AI Engineer</p>
+        <footer className="mt-24 flex flex-col gap-6 md:mt-28 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col items-start gap-4">
+            <WovenLabel />
+            <p className="text-sm text-muted">© {new Date().getFullYear()} Adhil Shanif, Dubai. Applied AI Engineer</p>
+          </div>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
               {footerLinks.map((l) => (

@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import type { ClientCaseStudy } from "@/data/clientWork";
 import ClientCasePanel from "./ClientCasePanel";
+import { PieceOutline, RingsArt, ShortlistArt, type PieceShape } from "./Piece";
 
-export default function ClientCaseCard({ study }: { study: ClientCaseStudy }) {
+export default function ClientCaseCard({ study, shape }: { study: ClientCaseStudy; shape: PieceShape }) {
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState<DOMRect | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -25,22 +25,17 @@ export default function ClientCaseCard({ study }: { study: ClientCaseStudy }) {
     <article
       id={`client-case-${study.id}`}
       aria-labelledby={titleId}
-      className="project-card client-case-card relative flex h-auto min-w-0 w-full max-w-full flex-col self-start overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-[var(--card-shadow)]"
+      className={`piece client-case-card piece-${shape}`}
     >
-      <div className="client-case-body project-card-body flex min-w-0 flex-col p-5 sm:p-6">
-        <header>
-          <p className="text-sm text-muted">{study.client}</p>
-          <h3 id={titleId} className="mt-2 text-balance text-lg font-medium text-foreground">
-            {study.title}
-          </h3>
-        </header>
-        <p className="client-case-summary mt-2 text-pretty text-base leading-relaxed text-muted">
-          {study.summary}
-        </p>
-        <p className="mt-4 text-sm text-muted">{study.stack.slice(0, 2).join(" · ")}</p>
-        <p className="client-case-action mt-4 flex min-h-11 items-center gap-2 text-sm font-medium text-accent" aria-hidden="true">
-          <ArrowUpRight className="shrink-0" size={16} aria-hidden />
-          <span>Open</span>
+      <PieceOutline shape={shape} />
+      <div className="piece-body">
+        {study.id === "vision-screening" ? <RingsArt /> : <ShortlistArt />}
+        <p className="text-[15px] font-semibold text-accent">{study.client}</p>
+        <h3 id={titleId}>{study.title}</h3>
+        <p className="client-case-summary piece-text">{study.summary}</p>
+        <p className="mt-3 text-[15px] text-muted">{study.stack.slice(0, 2).join(" · ")}</p>
+        <p className="mt-2 flex min-h-11 items-center" aria-hidden="true">
+          <span className="stitch-link font-semibold">Open</span>
         </p>
       </div>
       <button

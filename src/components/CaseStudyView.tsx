@@ -102,7 +102,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
       <JsonLd data={graph} />
       <main id="main" className="case-study flex-1">
         <article>
-          <header className="zone-dark px-5 pt-8 pb-16 sm:px-6 md:pt-10 md:pb-24">
+          <header className="zone-dark weave px-5 pt-8 pb-16 sm:px-6 md:pt-10 md:pb-24">
             <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
               <div className="rise min-w-0">
                 <Link
@@ -122,7 +122,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
                   {study.labels.map((label) => (
                     <li
                       key={label}
-                      className="rounded-full border border-border px-3 py-1.5 text-xs text-muted"
+                      className="rounded-lg border border-border px-3 py-1.5 text-xs text-muted"
                     >
                       {label}
                     </li>
@@ -134,7 +134,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
                       <li key={section.id}>
                         <a
                           href={`#${section.id}`}
-                          className="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground/30"
+                          className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-3.5 text-sm text-foreground transition-colors duration-150 hover:border-foreground/30"
                         >
                           {section.label}
                         </a>
@@ -151,21 +151,21 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </div>
           </header>
 
-          <section id="overview" className="zone-light scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="overview" className="zone-light paper scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Overview</h2>
               <Prose paragraphs={study.overview} />
             </div>
           </section>
 
-          <section id="responsibility" className="zone-dark scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="responsibility" className="zone-dark weave scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">My responsibility</h2>
               <Prose paragraphs={study.responsibility} />
             </div>
           </section>
 
-          <section id="architecture" className="zone-light scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="architecture" className="zone-light paper scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">System architecture</h2>
               <Prose paragraphs={study.architectureIntro} />
@@ -181,7 +181,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </div>
           </section>
 
-          <section id="challenges" className="zone-dark scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="challenges" className="zone-dark weave scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Engineering challenges</h2>
               <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -209,7 +209,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </div>
           </section>
 
-          <section id="how-it-works" className="zone-light scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="how-it-works" className="zone-light paper scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">How it works</h2>
               <ol className="mt-8 max-w-3xl">
@@ -226,7 +226,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </div>
           </section>
 
-          <section id="delivery" className="zone-dark scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="delivery" className="zone-dark weave scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Delivery evidence</h2>
               <Prose paragraphs={study.deliveryIntro} />
@@ -249,19 +249,19 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </div>
           </section>
 
-          <section id="outcome" className="zone-light scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="outcome" className="zone-light paper scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Outcome and relationship</h2>
               <Prose paragraphs={study.outcome} />
             </div>
           </section>
 
-          <section id="capabilities" className="zone-dark scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="capabilities" className="zone-dark weave scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Capabilities</h2>
               <ul className="mt-6 flex max-w-3xl flex-wrap gap-2">
                 {study.capabilities.map((item) => (
-                  <li key={item} className="rounded-full border border-border bg-surface px-3 py-2 text-sm text-foreground">
+                  <li key={item} className="rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground">
                     {item}
                   </li>
                 ))}
@@ -269,7 +269,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </div>
           </section>
 
-          <section id="next" className="zone-light scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
+          <section id="next" className="zone-light paper scroll-mt-8 px-5 py-16 sm:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
               <h2 className="max-w-xl text-pretty text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {study.cta}

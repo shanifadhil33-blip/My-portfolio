@@ -2,61 +2,57 @@
 @custom-variant short (@media (max-height: 640px));
 @custom-variant wide-tall (@media (min-width: 1024px) and (min-height: 641px));
 
-/* Direction: clean editorial. Near-black and off-white zones alternate; one sky accent.
-   Components read tokens only, so a section flips theme by adding .zone-light or .zone-dark. */
+/* Direction: Made to measure, a tailor's table. Blue cloth and white pattern paper alternate, wine lining
+   for the agent section, tape yellow as the one accent. Components read tokens only, so a section flips
+   theme by adding .zone-light (paper), .zone-dark (cloth) or .zone-lining. The parts live in tailor.css. */
 :root,
 .zone-dark {
-  --background: #000000;
-  --surface: #0c161f;
-  --foreground: #f3f6fa;
-  --muted: #aab4c0;
-  --border: #273440;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --accent-pressed: #0ea5e9;
-  --accent-fill: #38bdf8;
-  --accent-ink: #04121c;
-  --card-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.85);
-  --glow: rgba(14, 116, 144, 0.32);
+  --background: #25427f;
+  --surface: #1d3568;
+  --foreground: #f4f7fb;
+  --muted: #d3ddef;
+  --border: #6d87bb;
+  --accent: #f5cf45;
+  --accent-hover: #ffe184;
+  --accent-pressed: #dcb52c;
+  --accent-fill: #f5cf45;
+  --accent-ink: #1b1a10;
+  --card-shadow: 0 14px 30px -16px rgba(5, 12, 34, 0.7);
+  --glow: transparent;
 }
 
 .zone-light {
-  --background: #efefef;
+  --background: #fbfcfd;
   --surface: #ffffff;
-  --foreground: #111827;
-  --muted: #566273;
-  --border: #dce2e8;
-  --accent: #026fa9;
-  --accent-hover: #03649a;
-  --accent-pressed: #024f7a;
-  --card-shadow: 0 22px 70px -24px rgba(7, 18, 28, 0.16);
+  --foreground: #131d36;
+  --muted: #4c5873;
+  --border: #c4cfe3;
+  --accent: #25427f;
+  --accent-hover: #182c59;
+  --accent-pressed: #131d36;
+  --card-shadow: 0 10px 24px -14px rgba(19, 29, 54, 0.35);
   color-scheme: light;
+}
+
+.zone-lining {
+  --background: #5a1732;
+  --surface: #6b2040;
+  --foreground: #fff5f7;
+  --muted: #f0d5dc;
+  --border: #a3647b;
+  --accent: #f5cf45;
+  --accent-hover: #ffe184;
+  color-scheme: dark;
 }
 
 .zone-dark { color-scheme: dark; }
 
 .zone-light,
-.zone-dark {
+.zone-dark,
+.zone-lining {
   background: var(--background);
   color: var(--foreground);
 }
-
-/* Section grounds (Nov 18 2026), measured from the reference page's computed CSS.
-   Light: #efefef with a sky tint top right (ellipse 78% 58% at 84% 0, 17%) and a warm tint top left
-   (ellipse 58% 44% at 4% 2%, 12%), both on a hero sized 1000px box so tall sections keep the same proportions, plus two thin 1px rings (520px circle off the top right corner,
-   320px circle off the left edge) at 8% ink. Dark: pure black with one sky aura in the top right corner
-   (ellipse 58% 50% at 95% 0, 22%). Every section starts with a 1px sky to coral hairline.
-   All painted as background layers: no pseudo elements, no overflow, nothing animates. */
-/* Section grounds: flat. Light sections are plain off-white, dark sections plain black.
-   No glows, colour clouds, rings or top hairlines. */
-section.zone-light { background: #efefef; }
-section.zone-dark { background: #000000; }
-/* A near-white band for sections that should read clean and bright (agent brain, Dec 16 2026). */
-.zone-white { --background: #ffffff; --surface: #ffffff; --border: #e3e8ee; }
-section.zone-white { background: #ffffff; border-top: 1px solid #e3e8ee; border-bottom: 1px solid #e3e8ee; }
-/* A lifted dark band, so dark sections that follow each other still read as separate parts. */
-.zone-raised { --background: #0d1620; --surface: #111b25; --border: #243240; }
-section.zone-raised { background: #0d1620; border-top: 1px solid #1c2833; }
 
 @theme inline {
   --color-background: var(--background);
@@ -69,9 +65,14 @@ section.zone-raised { background: #0d1620; border-top: 1px solid #1c2833; }
   --color-accent-pressed: var(--accent-pressed);
   --color-accent-fill: var(--accent-fill);
   --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-dm-mono);
-  --radius-2xl: 1.125rem;
+  --font-sans: var(--font-franklin);
+  --font-mono: var(--font-franklin);
+  --font-display: var(--font-besley);
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
 }
 
 body {
@@ -84,7 +85,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   scrollbar-gutter: stable;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 ::selection {
@@ -121,7 +122,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 1px solid var(--muted);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   transition-property: color, background-color, border-color;
 }
@@ -218,9 +219,9 @@ button:disabled {
 }
 
 /* Phone menu: the bar turns solid, the panel grows down from under it, the three lines morph into an X. transform, clip-path, opacity only. */
-.nav-bar::before{content:"";position:absolute;inset:0 0 auto 0;height:4rem;background:#05070a;opacity:0;transition:opacity 350ms cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.nav-bar::before{content:"";position:absolute;inset:0 0 auto 0;height:4rem;background:#182c59;opacity:0;transition:opacity 350ms cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .nav-bar[data-open="true"]::before{opacity:1}
-.mobile-panel{position:absolute;left:0;right:0;top:4rem;background:#05070a;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.45);border-bottom:1px solid rgba(255,255,255,.1);clip-path:inset(0 0 100% 0);transform:translateY(-12px);opacity:0;visibility:hidden;transition:clip-path 350ms cubic-bezier(.2,.7,.2,1),transform 350ms cubic-bezier(.2,.7,.2,1),opacity 250ms ease,visibility 0s linear 350ms}
+.mobile-panel{position:absolute;left:0;right:0;top:4rem;background:#182c59;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.45);border-bottom:1px solid rgba(255,255,255,.1);clip-path:inset(0 0 100% 0);transform:translateY(-12px);opacity:0;visibility:hidden;transition:clip-path 350ms cubic-bezier(.2,.7,.2,1),transform 350ms cubic-bezier(.2,.7,.2,1),opacity 250ms ease,visibility 0s linear 350ms}
 .nav-bar[data-open="true"] .mobile-panel{clip-path:inset(0 0 0 0);transform:none;opacity:1;visibility:visible;transition:clip-path 350ms cubic-bezier(.2,.7,.2,1),transform 350ms cubic-bezier(.2,.7,.2,1),opacity 200ms ease,visibility 0s}
 .burger{position:relative;display:block;width:20px;height:14px}
 .burger>span{position:absolute;left:0;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform 350ms cubic-bezier(.65,0,.35,1),opacity 200ms ease}
@@ -352,15 +353,12 @@ section.glow::before { display: none; display: none; }
   .slab-label { font-size: clamp(10.5px, 8cqi, 15px); }
 }
 
-.slab-mine .slab-top { background: linear-gradient(135deg, #7dd3fc, #38bdf8 45%, #0ea5e9); color: #04121c; }
-.slab-mine { --side-light: #0284c7; --side-dark: #0369a1; }
-.slab-agency .slab-top { background: #ffffff; color: #0b1220; box-shadow: inset 0 0 0 1px #dbe2ea; }
-.slab-agency { --side-light: #cfd8e3; --side-dark: #b4c1d0; }
-.slab-brand .slab-top { background: linear-gradient(135deg, #1b2a3d, #0b1220 60%); color: #ffffff; }
-.slab-brand { --side-light: #1e293b; --side-dark: #0f172a; }
+/* Each layer is a folded cloth. --cloth and --ink come from the layer's id. */
+.slab { --cloth: #f7f9fc; --ink: #131d36; --side-light: color-mix(in srgb, var(--cloth) 86%, #0b1430); --side-dark: color-mix(in srgb, var(--cloth) 70%, #0b1430); }
+.slab-top { background: repeating-linear-gradient(118deg, rgba(255,255,255,.07) 0 1px, transparent 1px 4px), var(--cloth); color: var(--ink); }
 .slab-shadow {
   position: absolute; inset: 4%; border-radius: 28px; transform: translateZ(-1px);
-  background: rgba(15, 30, 50, .28); filter: blur(22px);
+  background: rgba(8, 16, 38, .5); filter: blur(22px);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 
@@ -388,39 +386,6 @@ section.glow::before { display: none; display: none; }
 }
 
 
-.cap-line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; padding: 0; list-style: none; }
-.cap-line li { position: relative; text-align: center; }
-.cap-line li span {
-  display: block;
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-  hyphens: none;
-  color: var(--foreground);
-}
-@media (min-width: 640px) {
-  .cap-line li span { font-size: 13px; }
-}
-.cap-dot {
-  display: block;
-  width: 9px;
-  height: 9px;
-  margin: 0 auto;
-  border-radius: 999px;
-  background: var(--accent);
-}
-.cap-line li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: calc(50% + 10px);
-  width: calc(100% - 20px);
-  height: 1px;
-  background: color-mix(in srgb, var(--accent) 55%, transparent);
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-}
 
 /* Media budgets leave room for the text and controls in the same block. */
 .project-card-media { max-height: 28svh; }
@@ -437,24 +402,8 @@ section.glow::before { display: none; display: none; }
   #main > #contact { padding-bottom: 2rem; }
   .section-head > h2 { margin-top: 1.25rem; font-size: clamp(1.75rem, 7.5vw, 2rem); line-height: 1.08; }
   .section-head > p:last-child:not(:first-child) { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
-  .hero-layout { gap: 2.5rem; padding-top: 6rem; padding-bottom: 3rem; }
-  .hero-copy > h1 { margin-top: 1rem; }
-  .hero-copy > p:not(:first-child) { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
-  .hero-actions { margin-top: 1.5rem; gap: .625rem; }
-  .hero-proof { margin-top: 1.5rem; padding-top: 1rem; gap: .25rem 1.25rem; }
-  .hero-proof > li { min-height: 2.5rem; }
-  .hero-coin { width: min(16rem, 72vw); }
-  .project-card-openable .project-card-media { max-height: 18svh; }
-  .project-card-openable .project-card-body { padding: 1rem; }
-  .project-card-openable .project-card-body p { font-size: .875rem; line-height: 1.5; }
-  .project-card-openable .project-card-body .mt-4 { margin-top: .75rem; }
-  .project-card-link { padding: 0 1rem 1rem; }
-  .client-review { padding: 1.25rem; }
-  .client-review blockquote { font-size: .875rem; line-height: 1.5; }
   .about-copy { font-size: 1rem; line-height: 1.5; }
   .about-copy > p:first-child { font-size: 1.125rem; }
-  .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact-links a { padding: .75rem; min-height: 3.5rem; }
   #contact footer { margin-top: 3rem; }
   .lift-wrap .face > div { padding: 1rem 1.25rem; }
   .lift-wrap .face ul { margin-top: .75rem; }
@@ -472,20 +421,9 @@ section.glow::before { display: none; display: none; }
   .section-head > h2 { margin-top: 1rem; font-size: clamp(1.875rem, 6.5svh, 2.75rem); line-height: 1.06; }
   .section-head > p:last-child:not(:first-child) { margin-top: .875rem; font-size: 1rem; line-height: 1.5; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-card-openable .project-card-media { max-height: 20svh; }
-  .project-card-openable .project-card-body { padding: 1rem; }
-  .project-card-openable .project-card-body p { font-size: .875rem; line-height: 1.45; }
-  .project-card-openable .project-card-body .mt-4 { margin-top: .75rem; }
-  .project-card-link { padding: 0 1rem 1rem; }
-  .client-review { padding: 1.25rem; }
-  .client-review blockquote { margin-top: .75rem; font-size: .875rem; line-height: 1.5; }
-  .client-review figcaption { padding-top: .75rem; }
   .about-copy { font-size: 1rem; line-height: 1.5; }
   .about-copy > p:first-child { font-size: 1.125rem; }
   .about-copy > * + * { margin-top: 1rem; }
-  .contact-layout { column-gap: 2rem; }
-  .contact-links { gap: .5rem; padding-top: 0; }
-  .contact-links a { min-height: 3rem; padding-block: .625rem; }
   #contact footer { margin-top: 3rem; gap: 1.5rem; flex-wrap: wrap; }
   .layer-modal .lift-wrap { width: min(42rem, 100%); }
   .lift-wrap .card3d-inner > .face { min-width: 0; }
@@ -500,14 +438,7 @@ section.glow::before { display: none; display: none; }
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {
-  .hero-layout { grid-template-columns: minmax(0, 1fr) 15rem; gap: 1.5rem; padding-top: 5rem; padding-bottom: 1.25rem; }
   .hero-copy, .hero-portrait { grid-column: auto; }
-  .hero-copy > h1 { margin-top: .75rem; }
-  .hero-copy > p:not(:first-child) { margin-top: .875rem; font-size: 1rem; line-height: 1.5; }
-  .hero-actions { margin-top: 1.25rem; }
-  .hero-proof { margin-top: 1rem; padding-top: .75rem; gap: 0 1.25rem; }
-  .hero-coin { width: 15rem; }
-  .hero-caption { margin-top: 1rem; }
 }
 
 @media (min-width: 641px) and (max-height: 640px) {
@@ -522,14 +453,7 @@ section.glow::before { display: none; display: none; }
   button.project-card-openable.project-card-with-media {
     display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); align-items: stretch;
   }
-  .project-card-openable .project-card-media { max-height: none; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--border); }
-  .project-card-openable .project-card-media > img { height: 100%; max-height: 48svh; }
-  .project-card-openable .project-card-body p { line-height: 1.4; }
-  .client-review { padding: 1rem 1.25rem; }
-  .client-review blockquote { line-height: 1.45; }
   .stage-panel { padding: 1.25rem; }
-  .contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact-links a { padding-inline: .75rem; }
   .lift-wrap .face > div { padding: 1rem 1.25rem; }
   .lift-wrap .face h3 { font-size: 1.375rem; }
   .lift-wrap .face li { font-size: .875rem; }
@@ -607,17 +531,7 @@ section.glow::before { display: none; display: none; }
   }
 }
 
-@media (max-width: 640px) {
-  .client-case-body { padding: 1rem; }
-  .client-case-body p { font-size: .875rem; line-height: 1.5; }
-  .client-case-body .mt-4 { margin-top: .75rem; }
-}
 
-@media (min-width: 641px) and (max-height: 800px) {
-  .client-case-body { padding: 1rem; }
-  .client-case-body p { font-size: .875rem; line-height: 1.45; }
-  .client-case-body .mt-4 { margin-top: .75rem; }
-}
 
 /* The Upwork card band continues the hero: same black ground, no hairline and no second glow,
    so the hero's top right glow never restarts as a rectangle. Its top padding stays small. */

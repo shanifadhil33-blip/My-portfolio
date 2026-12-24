@@ -1,100 +1,127 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
-import ProjectCard from "./ProjectCard";
+import type { Project } from "@/data/projects";
 import ProjectImage from "./ProjectImage";
-
-/** Asks for a large enough file for each card width, so screenshots stay sharp. */
-const SMALL_CARD_SIZES = "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 36px), 400px";
 import ProjectModal from "./ProjectModal";
 import { SectionHead } from "./ui";
-import type { Project } from "@/data/projects";
 
-/** Smaller demo card: picture first, then the name, one line and the ways to open it. */
-function SmallCard({ project, onOpen, className = "" }: { project: Project; onOpen: () => void; className?: string }) {
+const FEATURED_SIZES = "(max-width: 1023px) 150vw, 860px";
+const SAMPLE_SIZES = "(max-width: 639px) 262px, 330px";
+
+/** The cloth each sample is mounted on. */
+const CLOTH: Record<string, string> = {
+  nazir: "#cfd9ea",
+  reclaim: "#25427f",
+  doctalk: "#5a1732",
+  "cleaning-estimator": "#8d97ab",
+  gleam: "#3f5a4c",
+  "meridian-freight": "#b8862b",
+  "eob-reader": "#7f9c88",
+  "cold-email-agent": "#cfd9ea",
+  "youtube-automation": "#5a1732",
+  "instagram-carousel": "#25427f",
+};
+
+/** A demo shown as a cloth sample: picture first, then the name, one line and the ways to open it. */
+function Sample({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const canOpen = Boolean(project.caseStudy);
   return (
-    <article id={`project-card-${project.id}`} className={`flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface ${className}`}>
+    <article id={`project-card-${project.id}`} className="sample">
       {project.thumbnail && (
         <button
           type="button"
           onClick={onOpen}
           disabled={!canOpen}
           aria-label={`How ${project.title} works`}
-          className="block aspect-[16/10] w-full shrink-0 cursor-pointer overflow-hidden border-b border-border bg-[#f6f5f3]"
+          className="sample-cloth pinked"
+          style={{ backgroundColor: CLOTH[project.id] ?? "#cfd9ea" }}
         >
           <ProjectImage
             src={project.thumbnail}
             alt={project.thumbnailAlt ?? `${project.title} screenshot`}
-            sizes={SMALL_CARD_SIZES}
-            className="block h-full w-full object-cover object-top"
+            sizes={SAMPLE_SIZES}
+            className="block aspect-[16/10] w-full object-cover object-left-top"
           />
         </button>
       )}
-      <div className="flex min-w-0 flex-grow flex-col p-5">
-        <h3 className="text-lg font-medium text-foreground">{project.title}</h3>
-        <p className="mt-2 line-clamp-3 text-pretty text-base leading-relaxed text-muted">{project.brief}</p>
-        {project.tags.length > 0 && <p className="mt-3 text-sm text-muted">{project.tags.slice(0, 2).join(" · ")}</p>}
-        <p className="mt-auto flex flex-wrap items-center gap-x-5 pt-3 text-sm">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:text-accent-hover">
-              Open the app <ArrowUpRight size={14} aria-hidden />
-            </a>
-          )}
-          {canOpen && (
-            <button type="button" onClick={onOpen} className="inline-flex min-h-11 cursor-pointer items-center font-medium text-foreground underline-offset-4 hover:underline">
-              How it works
-            </button>
-          )}
-        </p>
-      </div>
+      <h4 className="mt-2 text-xl font-semibold leading-snug text-foreground">{project.title}</h4>
+      <p className="mt-1.5 text-pretty text-base leading-normal text-muted">{project.brief}</p>
+      {project.tags.length > 0 && <p className="mt-2 text-sm text-muted">{project.tags.slice(0, 2).join(" · ")}</p>}
+      <p className="mt-auto flex flex-wrap items-center gap-x-6 pt-2 text-[15px] font-semibold">
+        {project.liveUrl && (
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="stitch-link inline-flex min-h-11 items-center">
+            Open the app
+          </a>
+        )}
+        {canOpen && (
+          <button type="button" onClick={onOpen} className="inline-flex min-h-11 items-center text-accent hover:text-accent-hover">
+            How it works
+          </button>
+        )}
+      </p>
     </article>
   );
 }
 
-/** Column spans on wide screens, so the grid reads 7+5, 4+4+4, 6+6, 4+4+4 instead of identical cards. */
-// Two rows of three, then a row of four smaller cards, so no card is stretched past its screenshot.
-const SPANS = ["lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3"];
-
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const rail = useRef<HTMLDivElement>(null);
   const [featured, ...rest] = projects;
+
+  const open = (project: Project) => {
+    if (project.caseStudy) setSelectedProject(project);
+  };
+  const move = (by: number) => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.current?.scrollBy({ left: by * rail.current.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" });
+  };
 
   return (
     <div id="projects" className="scroll-mt-20">
-      <div>
-        <SectionHead
-          id="demos-title"
-          title="Demos and personal builds"
-          lead="Apps I built to show how I work. You can open them and try them. They are not client projects."
-        />
+      <SectionHead
+        id="demos-title"
+        title="Demos and personal builds"
+        lead="Apps I built to show how I work. You can open them and try them. They are not client projects."
+      />
 
-        <div className="featured-project mt-12">
-          <ProjectCard
-            project={featured}
-            onClick={() => {
-              if (featured.caseStudy) setSelectedProject(featured);
-            }}
-          />
+      <article id={`project-card-${featured.id}`} className="featured">
+        {featured.thumbnail && (
+          <button type="button" onClick={() => open(featured)} aria-label={`How ${featured.title} works`} className="featured-pic pinked">
+            <ProjectImage src={featured.thumbnail} alt={featured.thumbnailAlt ?? `${featured.title} screenshot`} sizes={FEATURED_SIZES} className="featured-img" />
+          </button>
+        )}
+        <div>
+          <h3 className="text-[28px] font-semibold text-foreground lg:text-4xl">{featured.title}</h3>
+          <p className="mt-3 text-pretty text-[17px] leading-relaxed text-foreground">{featured.brief}</p>
+          {featured.businessOutcome && <p className="mt-3 text-pretty text-base leading-relaxed text-muted">{featured.businessOutcome}</p>}
+          {featured.tags.length > 0 && <p className="mt-3 text-sm text-muted">{featured.tags.slice(0, 2).join(" · ")}</p>}
+          <p className="mt-3 flex flex-wrap items-center gap-x-7 font-semibold">
+            {featured.liveUrl && (
+              <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="stitch-link inline-flex min-h-11 items-center">
+                {featured.liveUrlLabel || "Visit Site"}
+              </a>
+            )}
+            {featured.caseStudy && (
+              <button type="button" onClick={() => open(featured)} className="inline-flex min-h-11 items-center text-accent hover:text-accent-hover">
+                How it works
+              </button>
+            )}
+          </p>
         </div>
+      </article>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-          {rest.map((project, i) => (
-            <SmallCard
-              key={project.id}
-              project={project}
-              className={SPANS.at(i) ?? "lg:col-span-4"}
-              onOpen={() => {
-                if (project.caseStudy) setSelectedProject(project);
-              }}
-            />
-          ))}
-        </div>
+      <div className="rail-nav">
+        <button type="button" onClick={() => move(-1)} aria-label="Earlier demos"><ArrowLeft size={20} aria-hidden /></button>
+        <button type="button" onClick={() => move(1)} aria-label="More demos"><ArrowRight size={20} aria-hidden /></button>
+      </div>
+      <div ref={rail} className="sample-rail" role="group" aria-label="More demos" tabIndex={0}>
+        {rest.map((project) => <Sample key={project.id} project={project} onOpen={() => open(project)} />)}
       </div>
 
-      <div className="zone-dark contents">
+      <div className="zone-light contents">
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}

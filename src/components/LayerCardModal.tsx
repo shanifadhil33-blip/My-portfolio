@@ -17,10 +17,10 @@ const OWNER_LABEL: Record<CardOwner, string> = {
 };
 
 const OWNER_BAND: Record<CardOwner, string> = {
-  mine: "bg-[linear-gradient(135deg,#7dd3fc,#38bdf8_45%,#0ea5e9)] text-[#04121c]",
-  agency: "bg-[#e6ecf2] text-[#0b1220]",
-  brand: "bg-[linear-gradient(135deg,#1b2a3d,#0b1220_60%)] text-white",
-  whole: "bg-[linear-gradient(135deg,#0ea5e9,#0b1220)] text-white",
+  mine: "bg-[#25427f] text-white",
+  agency: "bg-[#e6ecf5] text-[#131d36]",
+  brand: "bg-[#5a1732] text-white",
+  whole: "bg-[#25427f] text-white",
 };
 
 const DEG_PER_PX = 0.5;
@@ -228,7 +228,7 @@ export default function LayerCardModal({
       className="layer-modal fixed inset-0 z-[100] flex items-center justify-center p-4 [perspective:1300px] [@media(max-height:500px)]:items-start [@media(max-height:500px)]:overflow-y-auto"
       onClick={(e) => { if (e.target === e.currentTarget || e.target === backdropRef.current) close(); }}
     >
-      <div ref={backdropRef} className="absolute inset-0 bg-[#05070a]/92" style={{ opacity: 0 }} />
+      <div ref={backdropRef} className="absolute inset-0 bg-[#0d1831]/92" style={{ opacity: 0 }} />
       <div
         ref={wrapRef}
         role="dialog"
@@ -238,7 +238,7 @@ export default function LayerCardModal({
         style={{ opacity: 0 }}
       >
         <div className="lift-chrome mb-3 short:mb-1.5 flex items-center justify-between text-white">
-          <span className="font-mono text-xs tracking-[0.16em] text-white/70 uppercase">
+          <span className="text-sm text-white/80">
             {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
           <button
@@ -263,51 +263,51 @@ export default function LayerCardModal({
         >
           <div ref={innerRef} className="card3d-inner">
             {/* Front */}
-            <section inert={back} className="face overflow-hidden rounded-[22px] bg-white text-[#0b1220] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
+            <section inert={back} className="face overflow-hidden rounded-lg bg-white text-[#131d36] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
               <div className={`px-6 pt-6 pb-5 short:pt-4 short:pb-3.5 ${band}`}>
-                <p className="font-mono text-[11px] tracking-[0.16em] uppercase opacity-80">{OWNER_LABEL[owner]}</p>
+                <p className="text-sm opacity-85">{OWNER_LABEL[owner]}</p>
                 <h3 id={titleId} className="mt-3 text-2xl short:text-[1.375rem] font-semibold leading-tight tracking-tight">{card.label}</h3>
               </div>
               <div className="px-6 pt-5 pb-6 short:pt-3.5 short:pb-4">
-                <p className="text-pretty text-base leading-relaxed text-[#334155]">{card.summary}</p>
-                <p className="mt-5 short:mt-3 font-mono text-[11px] tracking-[0.16em] text-[#026fa9] uppercase">What I take on</p>
+                <p className="text-pretty text-base leading-relaxed text-[#4c5873]">{card.summary}</p>
+                <p className="mt-5 short:mt-3 text-sm font-semibold text-[#25427f]">What I take on</p>
                 <ul className="mt-3 space-y-2.5 short:mt-2 short:space-y-1.5">
                   {card.take.map((t) => (
-                    <li key={t} className="flex gap-3 text-[15px] short:text-sm leading-snug text-[#0b1220]">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0ea5e9]" aria-hidden />
+                    <li key={t} className="flex gap-3 text-[15px] short:text-sm leading-snug text-[#131d36]">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#25427f]" aria-hidden />
                       {t}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 short:mt-3.5 flex items-center gap-2 text-xs text-[#64748b]">
+                <p className="mt-6 short:mt-3.5 flex items-center gap-2 text-xs text-[#4c5873]">
                   <MoveHorizontal size={13} aria-hidden /> Swipe or tap the card to turn it over
                 </p>
               </div>
             </section>
 
             {/* Back */}
-            <section inert={!back} className="face face-back overflow-hidden rounded-[22px] bg-[radial-gradient(circle_at_20%_0%,#13293a,#070d14_65%)] text-white shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
+            <section inert={!back} className="face face-back overflow-hidden rounded-lg bg-[#25427f] text-white shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)]">
               <div className="px-6 pt-6 pb-6 short:pt-4 short:pb-4">
-                <p className="font-mono text-[11px] tracking-[0.16em] text-sky-300 uppercase">How it works with you</p>
+                <p className="text-sm font-semibold text-[#f5cf45]">How it works with you</p>
                 <ul className="mt-3 space-y-2.5 short:mt-2 short:space-y-1.5">
                   {card.how.map((t) => (
                     <li key={t} className="flex gap-3 text-[15px] short:text-sm leading-snug text-white/85">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f5cf45]" aria-hidden />
                       {t}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 short:mt-3.5 font-mono text-[11px] tracking-[0.16em] text-sky-300 uppercase">What you get</p>
+                <p className="mt-6 short:mt-3.5 text-sm font-semibold text-[#f5cf45]">What you get</p>
                 <ul className="mt-3 space-y-2.5 short:mt-2 short:space-y-1.5">
                   {card.get.map((t) => (
                     <li key={t} className="flex gap-3 text-[15px] short:text-sm leading-snug text-white/85">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f5cf45]" aria-hidden />
                       {t}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 short:mt-3.5 rounded-2xl border border-sky-400/40 bg-white/5 p-4 short:p-3">
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-sky-300 uppercase">Proof</p>
+                <div className="mt-6 short:mt-3.5 rounded-2xl border border-white/35 bg-white/5 p-4 short:p-3">
+                  <p className="text-sm font-semibold text-[#f5cf45]">Proof</p>
                   <p className="mt-2 text-pretty text-sm leading-relaxed text-white/85">{card.proof}</p>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export default function LayerCardModal({
           <button
             type="button"
             onClick={flip}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-400 px-5 text-sm font-semibold text-[#04121c] hover:brightness-110"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#f5cf45] px-5 text-sm font-semibold text-[#1b1a10] hover:brightness-110"
           >
             <RotateCcw size={15} aria-hidden /> {back ? "Show the front" : "Flip for details"}
           </button>

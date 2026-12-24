@@ -43,6 +43,17 @@ const capOutline = `polygon(${capPoints.join(", ")})`;
 
 type Slab = { card: LayerCard; owner: CardOwner };
 
+/** Every layer is a folded cloth in its own colour. */
+const CLOTH: Record<string, { cloth: string; ink: string }> = {
+  deploy: { cloth: "#cfd9ea", ink: "#131d36" },
+  data: { cloth: "#6d2140", ink: "#ffffff" },
+  integrations: { cloth: "#f7f9fc", ink: "#131d36" },
+  backend: { cloth: "#3f5a4c", ink: "#ffffff" },
+  ai: { cloth: "#cfd9ea", ink: "#131d36" },
+  frontend: { cloth: "#7a2c48", ink: "#ffffff" },
+  top: { cloth: "#f7f9fc", ink: "#131d36" },
+};
+
 // A neighbouring front wall can overlap the next layer's label in the 3D hit order.
 // Prefer the actual label or cap at this point, without changing the visible faces.
 const layerAtPoint = (scene: HTMLElement, x: number, y: number) => {
@@ -546,6 +557,8 @@ export default function LayerStack({ aside }: { aside?: ReactNode }) {
                     data-out={openId === s.card.id}
                     style={{
                       "--i": i,
+                      "--cloth": CLOTH[s.card.id]?.cloth,
+                      "--ink": CLOTH[s.card.id]?.ink,
                       "--above": i > selIndex ? 1 : 0,
                       "--sel": i === selIndex ? 1 : 0,
                       "--next-above": i + 1 > selIndex ? 1 : 0,
@@ -565,9 +578,9 @@ export default function LayerStack({ aside }: { aside?: ReactNode }) {
                       <span className="slab-top">
                         {s.owner === "brand" && (
                           <span className="absolute top-3 left-3 flex gap-1" aria-hidden>
-                            <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
-                            <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
-                            <span className="h-1.5 w-1.5 rounded-full bg-white/40" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#25427f]/40" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#25427f]/40" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#25427f]/40" />
                           </span>
                         )}
                         <span className="slab-label">{s.card.label}</span>
@@ -587,15 +600,14 @@ export default function LayerStack({ aside }: { aside?: ReactNode }) {
               key={s.card.id}
               type="button"
               onClick={() => openCard(s.card.id)}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-sm transition-colors ${
                 selected === s.card.id ? "border-accent bg-accent/10 text-foreground" : "border-border bg-surface text-muted hover:text-foreground"
               }`}
             >
               <span
                 aria-hidden
-                className={`h-2.5 w-2.5 rounded-[3px] ${
-                  s.owner === "mine" ? "bg-accent-fill" : s.owner === "brand" ? "bg-[#0b1220]" : s.owner === "whole" ? "bg-[linear-gradient(135deg,#0ea5e9,#0b1220)]" : "border border-border bg-background"
-                }`}
+                className="h-3 w-3 border border-white/40"
+                style={{ background: CLOTH[s.card.id]?.cloth ?? "#f5cf45" }}
               />
               {s.card.label}
             </button>

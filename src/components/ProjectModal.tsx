@@ -219,7 +219,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         >
           <div
             ref={backdropRef}
-            className="absolute inset-0 cursor-pointer bg-black/80"
+            className="absolute inset-0 cursor-pointer bg-[#0d1831]/75"
             onClick={() => requestClose(false)}
             aria-label="Close modal"
           />

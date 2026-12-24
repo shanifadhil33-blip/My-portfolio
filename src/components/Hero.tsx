@@ -1,6 +1,8 @@
 import { ArrowDown } from "lucide-react";
 import { HEADLINE, SUBHEADLINE } from "@/lib/site";
+import Cloth from "./Cloth";
 import HeroCard from "./HeroCard";
+import Tape from "./Tape";
 import { GhostLink, PillLink } from "./ui";
 
 const proof = [
@@ -8,44 +10,34 @@ const proof = [
   { label: "My first client hired me again" },
 ];
 
+// One line per sentence, so the ask and the answer read as two beats.
+const sentences = HEADLINE.split(/(?<=\.)\s+/);
+
 export default function Hero() {
   return (
-    <section id="hero" aria-labelledby="hero-title" className="zone-dark glow relative">
-      <div className="hero-layout relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-5 pt-28 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pt-[clamp(5rem,13svh,6rem)] lg:pb-[clamp(1.5rem,5svh,4rem)]">
-        <div className="hero-copy min-w-0 lg:col-span-7 @container">
-          <p className="rise flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-[1.65] font-medium text-muted" style={{ "--d": 0 } as React.CSSProperties}>
-            <span className="text-foreground">Adhil Shanif</span>
-            <span aria-hidden>·</span>
-            <span>Custom software and AI · Dubai</span>
-          </p>
-
-          <h1
-            id="hero-title"
-            className="lift mt-[18px] lg:mt-[clamp(0.75rem,2.2svh,1.125rem)] text-balance text-[length:clamp(2.4375rem,min(10.6cqi,11svh),4.375rem)] font-medium leading-[1.06] tracking-[-0.045em] text-foreground"
-          >
-            {HEADLINE}
-          </h1>
-
-          <p className="rise mt-[26px] lg:mt-[clamp(0.875rem,3svh,1.625rem)] max-w-xl text-pretty text-[length:clamp(1.0625rem,2vw,1.3125rem)] leading-[1.65] text-muted lg:text-[length:clamp(1rem,2.6svh,1.3125rem)]" style={{ "--d": 2 } as React.CSSProperties}>
-            {SUBHEADLINE}
-          </p>
-
-          <div className="hero-actions rise mt-[42px] lg:mt-[clamp(1.25rem,4.5svh,2.625rem)] flex flex-col gap-3 sm:flex-row sm:items-center" style={{ "--d": 3 } as React.CSSProperties}>
-            <PillLink href="/brief">Tell me what you need</PillLink>
-            <GhostLink href="#work">
-              See what I&apos;ve built <ArrowDown size={16} aria-hidden />
-            </GhostLink>
+    <>
+      <section id="hero" aria-labelledby="hero-title" className="hero zone-dark weave">
+        <Cloth />
+        <div className="hero-grid relative mx-auto max-w-6xl px-5 sm:px-6">
+          <div className="hero-words min-w-0">
+            <h1 id="hero-title" className="lift">
+              {sentences.map((sentence, i) => (
+                <span key={sentence}>{sentence}{i < sentences.length - 1 ? " " : ""}</span>
+              ))}
+            </h1>
+            <p className="hero-sub">{SUBHEADLINE}</p>
+            <div className="hero-buttons">
+              <PillLink href="/brief">Tell me what you need</PillLink>
+              <GhostLink href="#work">
+                See what I&apos;ve built <ArrowDown size={16} aria-hidden />
+              </GhostLink>
+            </div>
+            <p className="hero-facts">{proof.map((item) => item.label).join(" · ")}</p>
           </div>
-
-          <p className="hero-proof rise mt-12 lg:mt-[clamp(1.25rem,5svh,3rem)] border-t border-border pt-6 text-sm text-muted" style={{ "--d": 4 } as React.CSSProperties}>
-            {proof.map((item) => item.label).join(" · ")}
-          </p>
-        </div>
-
-        <div className="hero-portrait lift min-w-0 lg:col-span-5">
           <HeroCard />
         </div>
-      </div>
-    </section>
+      </section>
+      <Tape />
+    </>
   );
 }

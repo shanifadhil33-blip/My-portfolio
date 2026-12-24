@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 /** Large section heading with an optional lead paragraph. */
 export function SectionHead({
@@ -31,22 +30,16 @@ export function SectionHead({
   );
 }
 
-/** Primary call to action: sky button with a plain arrow. */
+/** Primary call to action: the one yellow button. */
 export function PillLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
-  const inner = (
-    <>
-      <span>{children}</span>
-      <ArrowRight size={18} aria-hidden className="shrink-0 transition-transform duration-200 group-hover/pill:translate-x-0.5" />
-    </>
-  );
-  const cls = `group/pill inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent-fill px-6 text-base font-semibold text-accent-ink transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[0.98] ${className}`;
-  if (href.startsWith("#")) return <a href={href} className={cls}>{inner}</a>;
-  return <Link href={href} className={cls}>{inner}</Link>;
+  const cls = `inline-flex min-h-[54px] items-center justify-center gap-2 rounded-lg bg-accent-fill px-7 text-[17px] font-bold text-accent-ink transition-[filter,transform] duration-150 hover:brightness-105 active:scale-[0.98] ${className}`;
+  if (href.startsWith("#")) return <a href={href} className={cls}>{children}</a>;
+  return <Link href={href} className={cls}>{children}</Link>;
 }
 
-/** Secondary call to action: outlined button. */
+/** Secondary call to action: a stitched link. */
 export function GhostLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
-  const cls = `inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-foreground/25 px-6 text-base font-medium text-foreground transition-colors duration-150 hover:border-foreground/50 hover:bg-foreground/5 active:bg-foreground/10 ${className}`;
+  const cls = `stitch-link inline-flex min-h-12 items-center gap-2 text-base font-semibold text-foreground transition-opacity duration-150 hover:opacity-80 active:opacity-70 ${className}`;
   if (href.startsWith("#")) return <a href={href} className={cls}>{children}</a>;
   return <Link href={href} className={cls}>{children}</Link>;
 }

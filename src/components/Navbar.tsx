@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import WovenLabel from "./WovenLabel";
 
 const navLinks = [
   { label: "AI agents", href: "#agents" },
@@ -55,17 +56,16 @@ export default function Navbar() {
 
   return (
     <nav id="navbar" aria-label="Main" data-open={mobileOpen} className="nav-bar absolute top-0 right-0 left-0 z-50">
-      <div className="relative z-10 mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
+      <div className="relative z-10 mx-auto flex max-w-6xl items-start justify-between px-5 sm:px-6">
         <a
           href="#"
           aria-label="Adhil Shanif, back to top"
-          className="inline-flex min-h-11 min-w-11 items-center gap-2.5 text-base font-semibold tracking-tight text-foreground transition-opacity duration-150 hover:opacity-80 active:opacity-70"
+          className="inline-flex"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground font-mono text-xs text-background" aria-hidden>AS</span>
-          <span className="hidden sm:inline">Adhil Shanif</span>
+          <WovenLabel className="woven-top" />
         </a>
 
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <div className="hidden items-center gap-0.5 pt-3 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -73,19 +73,19 @@ export default function Navbar() {
               onClick={(e) => {
                 if (scrollToSection(link.href)) e.preventDefault();
               }}
-              className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-muted transition-colors duration-150 hover:text-foreground active:text-foreground"
+              className="inline-flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-foreground transition-opacity duration-150 hover:opacity-75 active:opacity-60"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 pt-2.5 lg:hidden">
         <button
           id="mobile-menu-toggle"
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex h-11 w-11 items-center justify-center text-muted transition-colors duration-150 hover:text-foreground active:opacity-70 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center text-foreground active:opacity-70 lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"

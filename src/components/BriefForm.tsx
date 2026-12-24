@@ -480,7 +480,7 @@ export default function BriefForm() {
           disabled={pending}
           aria-busy={pending}
           aria-describedby={error ? "brief-error" : undefined}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-5 text-base font-medium text-background transition-colors duration-150 hover:bg-accent-hover active:bg-accent-pressed disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent-fill px-7 text-[17px] font-bold text-accent-ink transition-[filter] duration-150 hover:brightness-105 disabled:opacity-60 sm:w-auto"
         >
           <span className="grid">
             <span
