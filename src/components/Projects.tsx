@@ -9,6 +9,7 @@ import ProjectImage from "./ProjectImage";
 /** Asks for a large enough file for each card width, so screenshots stay sharp. */
 const SMALL_CARD_SIZES = "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 36px), 400px";
 import ProjectModal from "./ProjectModal";
+import { SectionHead } from "./ui";
 import type { Project } from "@/data/projects";
 
 /** Smaller demo card: picture first, then the name, one line and the ways to open it. */
@@ -33,7 +34,7 @@ function SmallCard({ project, onOpen, className = "" }: { project: Project; onOp
         </button>
       )}
       <div className="flex min-w-0 flex-grow flex-col p-5">
-        <h4 className="text-lg font-medium text-foreground">{project.title}</h4>
+        <h3 className="text-lg font-medium text-foreground">{project.title}</h3>
         <p className="mt-2 line-clamp-3 text-pretty text-base leading-relaxed text-muted">{project.brief}</p>
         {project.tags.length > 0 && <p className="mt-3 text-sm text-muted">{project.tags.slice(0, 2).join(" · ")}</p>}
         <p className="mt-auto flex flex-wrap items-center gap-x-5 pt-3 text-sm">
@@ -64,12 +65,11 @@ export default function Projects() {
   return (
     <div id="projects" className="scroll-mt-20">
       <div>
-        <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-          Demos and personal builds
-        </h3>
-        <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-muted">
-          Apps I built to show how I work. You can open them and try them. They are not client projects.
-        </p>
+        <SectionHead
+          id="demos-title"
+          title="Demos and personal builds"
+          lead="Apps I built to show how I work. You can open them and try them. They are not client projects."
+        />
 
         <div className="featured-project mt-12">
           <ProjectCard

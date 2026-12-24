@@ -4,9 +4,8 @@ import HeroCard from "./HeroCard";
 import { GhostLink, PillLink } from "./ui";
 
 const proof = [
-  { label: "AI features in production" },
-  { label: "Multi tenant SaaS delivered" },
-  { label: "Database to deployment" },
+  { label: "Two 5.0 reviews on Upwork" },
+  { label: "My first client hired me again" },
 ];
 
 export default function Hero() {
@@ -17,7 +16,7 @@ export default function Hero() {
           <p className="rise flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-[1.65] font-medium text-muted" style={{ "--d": 0 } as React.CSSProperties}>
             <span className="text-foreground">Adhil Shanif</span>
             <span aria-hidden>·</span>
-            <span>Applied AI Engineer · Dubai</span>
+            <span>Custom software and AI · Dubai</span>
           </p>
 
           <h1
@@ -32,9 +31,9 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions rise mt-[42px] lg:mt-[clamp(1.25rem,4.5svh,2.625rem)] flex flex-col gap-3 sm:flex-row sm:items-center" style={{ "--d": 3 } as React.CSSProperties}>
-            <PillLink href="/brief">Start a project</PillLink>
+            <PillLink href="/brief">Tell me what you need</PillLink>
             <GhostLink href="#work">
-              See delivered work <ArrowDown size={16} aria-hidden />
+              See what I&apos;ve built <ArrowDown size={16} aria-hidden />
             </GhostLink>
           </div>
 

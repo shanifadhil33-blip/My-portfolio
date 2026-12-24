@@ -9,8 +9,8 @@ export function SectionHead({
   center = false,
   id,
 }: {
-  n: string;
-  label: string;
+  n?: string;
+  label?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   center?: boolean;
@@ -18,7 +18,7 @@ export function SectionHead({
 }) {
   return (
     <header className={`section-head ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}>
-      <p className="text-sm text-muted">{label}</p>
+      {label ? <p className="text-sm text-muted">{label}</p> : null}
       <h2 id={id} className="mt-3 text-balance text-[length:clamp(2rem,min(4.6vw,8.5svh),3.375rem)] font-medium leading-[1.13] tracking-[-0.035em] text-foreground">
         {title}
       </h2>
