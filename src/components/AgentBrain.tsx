@@ -61,7 +61,7 @@ export default function AgentBrain() {
         {/* Diagram */}
         <figure className="mt-16" aria-labelledby="agents-diagram-caption">
           <figcaption id="agents-diagram-caption" className="sr-only">
-            Your business data feeds one company brain, and can open up new products, new customers, new markets, higher margins and new revenue streams. A manager agent and specialist agents work from that brain. The same setup runs on the AI platform the company already uses. The result is hours back, new revenue, and risky steps that wait for your yes. Your fixes go back into the brain as new rules.
+            Your business data feeds one company brain, and can open up new products, new customers, new markets, higher margins and new revenue streams. A manager agent and specialist agents work from that brain. They do what you ask and bring suggestions of their own, and you decide. The same setup runs on the AI platform the company already uses. The result is hours back, new revenue, and risky steps that wait for your yes. Your fixes go back into the brain as new rules.
           </figcaption>
 
           <div className="lining-cols">

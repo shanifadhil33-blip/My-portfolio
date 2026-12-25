@@ -8,6 +8,7 @@ const jobs = [
   {
     agent: "Sales and outreach",
     ask: "Which leads should we follow up today?",
+    suggests: "Three proposals got no answer. Should I follow up?",
     reads: ["Leads and past emails", "Services and prices", "Your message rules"],
     work: "Finds the leads who went quiet after a proposal, and writes each one a short follow up.",
     draft: "Hi Sara, you asked us about automating your order emails. Is it still on your list this month?",
@@ -20,6 +21,7 @@ const jobs = [
   {
     agent: "Operations and reporting",
     ask: "Are our client projects on track?",
+    suggests: "One project looks over its hours. Should I check them all?",
     reads: ["Project board", "Hours logged", "Your report layout"],
     work: "Checks every project against its deadline and hours, and puts what needs you on one page.",
     draft: "One website project is 12 hours over, because the client asked for two extra pages. Send a quote for them?",
@@ -32,6 +34,7 @@ const jobs = [
   {
     agent: "Content and social",
     ask: "Turn our last project into a post.",
+    suggests: "We finished a project last week. Should I turn it into a post?",
     reads: ["Project notes", "Past posts", "Words you never use"],
     work: "Writes the post in your style, leaves the client's name out and picks a screenshot.",
     draft: "A client was copying every website lead into a sheet by hand. Now an agent does it the minute a lead comes in.",
@@ -44,6 +47,7 @@ const jobs = [
   {
     agent: "Builds and tools",
     ask: "Build the website chatbot for our new client.",
+    suggests: "Our new client's site has no chatbot. Should I build one?",
     reads: ["Client brief", "Past builds", "How we build and ship"],
     work: "Builds the chatbot, asks it 30 test questions and puts it on a private link.",
     draft: "The chatbot is ready and got 28 of 30 test questions right. Only you can open it for now.",
@@ -55,7 +59,7 @@ const jobs = [
   },
 ];
 
-/** One job from the owner's question to the owner's yes, on a ticket. Pick an agent to see its kind of job. */
+/** One job from the owner's question, or the agent's own suggestion, to the owner's yes, on a ticket. Pick an agent to see its kind of job. */
 export default function JobTicket() {
   const [picked, setPicked] = useState(0);
   const [answer, setAnswer] = useState<"yes" | "fix" | null>(null);
@@ -75,6 +79,8 @@ export default function JobTicket() {
         <li>
           <h4><i>1</i>You ask</h4>
           <p className="job-ask">{job.ask}</p>
+          <p className="job-or">Or it suggests</p>
+          <p className="job-suggest">{job.suggests}</p>
         </li>
         <li>
           <h4><i>2</i>It reads the brain</h4>
