@@ -3,55 +3,55 @@
 import { useState } from "react";
 import { Check, FolderOpen, PenLine } from "lucide-react";
 
-// Made up jobs for a made up AC service company, labelled as an example on the page.
+// Made up jobs for a made up AI and automation agency, labelled as an example on the page.
 const jobs = [
   {
     agent: "Sales and outreach",
-    ask: "Who is due for a service this month?",
-    reads: ["Customer records", "Past visits", "Your message rules"],
-    work: "Finds every customer whose last service was six months ago, and writes each one a message.",
-    draft: "Hi Mariam, your AC was last serviced in June. Shall I book the next one?",
+    ask: "Which leads should we follow up today?",
+    reads: ["Leads and past emails", "Services and prices", "Your message rules"],
+    work: "Finds the leads who went quiet after a proposal, and writes each one a short follow up.",
+    draft: "Hi Sara, you asked us about automating your order emails. Is it still on your list this month?",
     yes: "Send it",
     done: "Sent. It waited for your yes.",
-    fix: "Start with Dear",
-    fixed: "Dear Mariam, your AC was last serviced in June. Shall I book the next one?",
-    rule: "Every message starts with Dear.",
+    fix: "Offer a demo",
+    fixed: "Hi Sara, you asked us about automating your order emails. Want to see a short demo first?",
+    rule: "Every follow up offers a short demo.",
   },
   {
     agent: "Operations and reporting",
-    ask: "How did we do last week?",
-    reads: ["Job list", "Invoices", "Your report layout"],
-    work: "Adds up the jobs, finds the late ones and why, and puts it all on one page.",
-    draft: "Three jobs ran late, all waiting for the same part. Order two spares?",
-    yes: "Order them",
-    done: "Ordered. No money moved before your yes.",
-    fix: "Late jobs first",
-    fixed: "Late jobs: three, all waiting for the same part. Order two spares?",
-    rule: "Late jobs go at the top of every report.",
+    ask: "Are our client projects on track?",
+    reads: ["Project board", "Hours logged", "Your report layout"],
+    work: "Checks every project against its deadline and hours, and puts what needs you on one page.",
+    draft: "One website project is 12 hours over, because the client asked for two extra pages. Send a quote for them?",
+    yes: "Send the quote",
+    done: "Quote sent. It waited for your yes.",
+    fix: "Show the cost",
+    fixed: "One website project is 12 hours over, which is $600 of work. The client asked for two extra pages. Send a quote for them?",
+    rule: "Extra hours always show what they cost.",
   },
   {
     agent: "Content and social",
-    ask: "Post about our summer offer.",
-    reads: ["Prices", "Past posts", "Words you never use"],
-    work: "Writes the post in your style, with the right price and a photo from your folder.",
-    draft: "Summer is close. Book your AC service in April and skip the May queue.",
+    ask: "Turn our last project into a post.",
+    reads: ["Project notes", "Past posts", "Words you never use"],
+    work: "Writes the post in your style, leaves the client's name out and picks a screenshot.",
+    draft: "A client was copying every website lead into a sheet by hand. Now an agent does it the minute a lead comes in.",
     yes: "Post it",
     done: "Posted. Nobody saw it before your yes.",
-    fix: "Make it shorter",
-    fixed: "Book your AC service in April. Skip the May queue.",
-    rule: "Posts stay under ten words.",
+    fix: "End with a question",
+    fixed: "A client was copying every website lead into a sheet by hand. Now an agent does it. What does your team still do by hand?",
+    rule: "Every post ends with a question.",
   },
   {
     agent: "Builds and tools",
-    ask: "Let customers book online.",
-    reads: ["Services and prices", "Working hours", "How we build and ship"],
-    work: "Builds the booking page, tests it on a phone and sends you a private link.",
-    draft: "Your booking page is ready. Only you can open it for now.",
-    yes: "Put it live",
-    done: "Live. It stayed private until your yes.",
-    fix: "Close Fridays",
-    fixed: "Fridays are now closed on your booking page. Only you can open it for now.",
-    rule: "No bookings on Fridays, in anything we build.",
+    ask: "Build the website chatbot for our new client.",
+    reads: ["Client brief", "Past builds", "How we build and ship"],
+    work: "Builds the chatbot, asks it 30 test questions and puts it on a private link.",
+    draft: "The chatbot is ready and got 28 of 30 test questions right. Only you can open it for now.",
+    yes: "Share with client",
+    done: "Shared. It stayed private until your yes.",
+    fix: "Fix the other two",
+    fixed: "The chatbot now gets all 30 test questions right. Only you can open it for now.",
+    rule: "Every test question must pass before a build comes to you.",
   },
 ];
 
@@ -107,7 +107,7 @@ export default function JobTicket() {
           )}
         </li>
       </ol>
-      <p className="job-note">An example for an AC service company. Try the buttons, nothing is really sent.</p>
+      <p className="job-note">An example for an AI and automation agency. Try the buttons, nothing is really sent.</p>
     </div>
   );
 }
