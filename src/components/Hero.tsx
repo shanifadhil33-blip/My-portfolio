@@ -6,7 +6,7 @@ import Tape from "./Tape";
 import { GhostLink, PillLink } from "./ui";
 
 const proof = [
-  { label: "Two 5.0 reviews on Upwork" },
+  { label: "5.0 client reviews" },
   { label: "My first client hired me again" },
 ];
 

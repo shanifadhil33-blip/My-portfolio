@@ -47,7 +47,9 @@ function Sample({ project, onOpen }: { project: Project; onOpen: () => void }) {
           />
         </button>
       )}
-      <h4 className="mt-2 text-xl font-semibold leading-snug text-foreground">{project.title}</h4>
+      <h4 className="mt-2 text-xl font-semibold leading-snug text-foreground">
+        {canOpen ? <button type="button" onClick={onOpen} className="open-name">{project.title}</button> : project.title}
+      </h4>
       <p className="mt-1.5 text-pretty text-base leading-normal text-muted">{project.brief}</p>
       {project.tags.length > 0 && <p className="mt-2 text-sm text-muted">{project.tags.slice(0, 2).join(" · ")}</p>}
       <p className="mt-auto flex flex-wrap items-center gap-x-6 pt-2 text-[15px] font-semibold">
@@ -94,7 +96,9 @@ export default function Projects() {
           </button>
         )}
         <div>
-          <h3 className="text-[28px] font-semibold text-foreground lg:text-4xl">{featured.title}</h3>
+          <h3 className="text-[28px] font-semibold text-foreground lg:text-4xl">
+            {featured.caseStudy ? <button type="button" onClick={() => open(featured)} className="open-name">{featured.title}</button> : featured.title}
+          </h3>
           <p className="mt-3 text-pretty text-[17px] leading-relaxed text-foreground">{featured.brief}</p>
           {featured.businessOutcome && <p className="mt-3 text-pretty text-base leading-relaxed text-muted">{featured.businessOutcome}</p>}
           {featured.tags.length > 0 && <p className="mt-3 text-sm text-muted">{featured.tags.slice(0, 2).join(" · ")}</p>}

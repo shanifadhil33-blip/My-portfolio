@@ -30,9 +30,9 @@ export default function Reviews() {
             <figure key={review.attribution}>
               <div className="flex items-center gap-2">
                 <span className="inline-flex gap-1" role="img" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }, (_, i) => <Star key={i} size={18} aria-hidden fill="#f5cf45" strokeWidth={0} />)}
+                  {Array.from({ length: 5 }, (_, i) => <Star key={i} size={28} aria-hidden fill="#f5cf45" strokeWidth={0} />)}
                 </span>
-                <p className="text-base font-semibold">5.0</p>
+                <p className="font-display text-2xl font-semibold leading-none">5.0</p>
               </div>
               <blockquote>
                 <p className="review-small">{review.before}</p>

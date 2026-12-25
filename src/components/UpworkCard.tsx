@@ -21,13 +21,14 @@ export default function UpworkCard() {
       <p className="care-big">100% Job Success</p>
       <p>Top Rated</p>
       <hr />
-      <p className="care-big flex items-center justify-center gap-1.5">5.0 <Star size={19} aria-hidden fill="#e0b21d" strokeWidth={0} /></p>
-      <p>2 reviews</p>
+      <p className="care-big">5.0</p>
+      <p className="my-1 flex justify-center gap-1" role="img" aria-label="5 out of 5 stars">
+        {Array.from({ length: 5 }, (_, i) => <Star key={i} size={22} aria-hidden fill="#e0b21d" strokeWidth={0} />)}
+      </p>
+      <p>client reviews</p>
       <hr />
-      <dl className="grid grid-cols-2">
-        <div className="flex flex-col-reverse"><dt>Total earnings</dt><dd className="care-big">$10K+</dd></div>
-        <div className="flex flex-col-reverse"><dt>Total jobs</dt><dd className="care-big">4</dd></div>
-      </dl>
+      <p className="care-big">$10K+</p>
+      <p>earned</p>
       <hr />
       <a href={UPWORK_URL} target="_blank" rel="noopener noreferrer" className="stitch-link inline-flex min-h-11 items-center text-[15px] font-semibold">
         See all reviews on Upwork

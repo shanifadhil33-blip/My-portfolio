@@ -1,4 +1,4 @@
-import Thread from "./Thread";
+import JobTicket from "./JobTicket";
 import { PillLink, SectionHead } from "./ui";
 
 const known = ["Customer records", "Past orders and visits", "Internal data and reports", "Prices and policies"];
@@ -11,13 +11,6 @@ const brain = [
   { name: "Company knowledge", detail: "Products and prices" },
   { name: "Rules", detail: "What each agent may touch" },
   { name: "Memory", detail: "What was learned last time" },
-];
-
-const specialists = [
-  { name: "Operations and reporting" },
-  { name: "Sales and outreach" },
-  { name: "Content and social" },
-  { name: "Builds and tools" },
 ];
 
 const platforms = [
@@ -56,8 +49,17 @@ export default function AgentBrain() {
           lead="Most companies use AI one chat at a time. Every tool starts from zero and forgets what it learned. I set up one company brain that every AI agent works from, with clear rules. The agents turn what your business already knows into new revenue, not just saved hours, and only the risky steps come to a person."
         />
 
+        {/* One job, start to finish */}
+        <div className="mt-12">
+          <h3 className="lining-title">Agents that act on it</h3>
+          <p className="mt-2 max-w-2xl text-pretty text-base leading-relaxed text-muted">
+            <b className="font-semibold text-foreground">Manager agent.</b> Coordinates the team and reports to you. One main agent coordinates specialist agents, each with its own workspace and tools.
+          </p>
+          <JobTicket />
+        </div>
+
         {/* Diagram */}
-        <figure className="mt-14" aria-labelledby="agents-diagram-caption">
+        <figure className="mt-16" aria-labelledby="agents-diagram-caption">
           <figcaption id="agents-diagram-caption" className="sr-only">
             Your business data feeds one company brain, and can open up new products, new customers, new markets, higher margins and new revenue streams. A manager agent and specialist agents work from that brain. The same setup runs on the AI platform the company already uses. The result is hours back, new revenue, and risky steps that wait for your yes. Your fixes go back into the brain as new rules.
           </figcaption>
@@ -87,14 +89,6 @@ export default function AgentBrain() {
                 {opensUp.map((o) => <li key={o}>{o}</li>)}
               </ul>
             </div>
-          </div>
-
-          <div className="lining-agents">
-            <p className="lining-title">Agents that act on it</p>
-            <p className="mt-2 max-w-2xl text-pretty text-base leading-relaxed text-muted">
-              <b className="font-semibold text-foreground">Manager agent.</b> Coordinates the team and reports to you. One main agent coordinates specialist agents, each with its own workspace and tools.
-            </p>
-            <Thread stops={specialists.map((a) => a.name)} />
           </div>
 
           <div className="lining-out">
