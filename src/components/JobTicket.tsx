@@ -14,6 +14,7 @@ const jobs = [
     yes: "Send it",
     done: "Sent. It waited for your yes.",
     fix: "Start with Dear",
+    fixed: "Dear Mariam, your AC was last serviced in June. Shall I book the next one?",
     rule: "Every message starts with Dear.",
   },
   {
@@ -25,6 +26,7 @@ const jobs = [
     yes: "Order them",
     done: "Ordered. No money moved before your yes.",
     fix: "Late jobs first",
+    fixed: "Late jobs: three, all waiting for the same part. Order two spares?",
     rule: "Late jobs go at the top of every report.",
   },
   {
@@ -36,6 +38,7 @@ const jobs = [
     yes: "Post it",
     done: "Posted. Nobody saw it before your yes.",
     fix: "Make it shorter",
+    fixed: "Book your AC service in April. Skip the May queue.",
     rule: "Posts stay under ten words.",
   },
   {
@@ -47,6 +50,7 @@ const jobs = [
     yes: "Put it live",
     done: "Live. It stayed private until your yes.",
     fix: "Close Fridays",
+    fixed: "Fridays are now closed on your booking page. Only you can open it for now.",
     rule: "No bookings on Fridays, in anything we build.",
   },
 ];
@@ -84,7 +88,7 @@ export default function JobTicket() {
         </li>
         <li className="job-you">
           <h4><i>4</i>You decide</h4>
-          <p className="job-draft">{job.draft}</p>
+          <p className="job-draft">{answer === "fix" ? job.fixed : job.draft}</p>
           <div aria-live="polite">
             {answer ? (
               <div className="job-result">

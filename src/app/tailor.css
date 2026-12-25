@@ -183,6 +183,7 @@ section.zone-lining {
   .job-tabs { grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .job-ticket { display: grid; grid-template-columns: 1fr 1fr 1.05fr 1.3fr; }
   .job-ticket > li { padding: 30px 26px 32px; }
+  .job-ticket h4 { gap: 8px; font-size: 18px; white-space: nowrap; }
   .job-ticket > li + li { background: radial-gradient(circle, #a9b4ca 1.6px, transparent 2px) -3px 0/7px 9px repeat-y; }
   .job-you { min-height: 330px; }
 }
