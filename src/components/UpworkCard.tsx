@@ -9,6 +9,16 @@ function UpworkLogo({ className }: { className?: string }) {
   );
 }
 
+/** Our own Top Rated mark: a blue rosette with a white star, not Upwork's badge artwork. */
+function TopRatedStar() {
+  return (
+    <svg viewBox="0 0 24 24" width={26} height={26} aria-hidden className="shrink-0">
+      <path fill="#25427f" d="M14.74 1.76A3.07 3.07 0 0 1 19.5 4.5A3.07 3.07 0 0 1 22.24 9.26A3.07 3.07 0 0 1 22.24 14.74A3.07 3.07 0 0 1 19.5 19.5A3.07 3.07 0 0 1 14.74 22.24A3.07 3.07 0 0 1 9.26 22.24A3.07 3.07 0 0 1 4.5 19.5A3.07 3.07 0 0 1 1.76 14.74A3.07 3.07 0 0 1 1.76 9.26A3.07 3.07 0 0 1 4.5 4.5A3.07 3.07 0 0 1 9.26 1.76A3.07 3.07 0 0 1 14.74 1.76Z" />
+      <path fill="#fff" stroke="#fff" strokeWidth={1} strokeLinejoin="round" d="M12 6.7L13.44 10.32L17.33 10.57L14.33 13.06L15.29 16.83L12 14.75L8.71 16.83L9.67 13.06L6.67 10.57L10.56 10.32Z" />
+    </svg>
+  );
+}
+
 /** The Upwork numbers, printed on a garment care label that hangs from under the tape. */
 export default function UpworkCard() {
   return (
@@ -19,7 +29,9 @@ export default function UpworkCard() {
       <p className="mt-1 text-sm text-muted">Adhil S. · United Arab Emirates</p>
       <hr />
       <p className="care-big">100% Job Success</p>
-      <p>Top Rated</p>
+      <p className="mt-1 flex items-center justify-center gap-2">
+        <TopRatedStar /> Top Rated
+      </p>
       <hr />
       <p className="care-big">5.0</p>
       <p className="my-1 flex justify-center gap-1" role="img" aria-label="5 out of 5 stars">
