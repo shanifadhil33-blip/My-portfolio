@@ -39,7 +39,6 @@ section.zone-lining {
 .hero-sub { margin-top: 20px; max-width: 34em; font-size: 17.5px; line-height: 1.5; color: #e4ebf8; text-wrap: pretty; }
 .hero-buttons { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 26px; }
 .hero-buttons .stitch-link { align-self: flex-start; }
-.hero-facts { margin-top: 14px; font-size: 15.5px; font-weight: 500; color: var(--foreground); }
 .hero-man { position: relative; width: 106%; margin: 34px -3% 0; }
 .hero-man .hero-coin { width: 100%; aspect-ratio: 1121 / 1018; }
 .coin-face.hero-cutout { -webkit-mask-image: none; }
@@ -70,7 +69,6 @@ section.zone-lining {
   .hero-sub { margin-top: 24px; font-size: 19.5px; max-width: 29em; }
   .hero-buttons { flex-direction: row; align-items: center; gap: 30px; margin-top: 30px; }
   .hero-buttons .stitch-link { align-self: auto; }
-  .hero-facts { margin-top: 22px; }
   .hero-man { width: min(112%, 82svh); margin: 84px -40px 0 auto; }
   .man-note { top: 6%; font-size: 14px; width: 24%; }
   .man-role { left: -2%; }

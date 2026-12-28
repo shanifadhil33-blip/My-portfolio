@@ -5,11 +5,6 @@ import HeroCard from "./HeroCard";
 import Tape from "./Tape";
 import { GhostLink, PillLink } from "./ui";
 
-const proof = [
-  { label: "5.0 client reviews" },
-  { label: "My first client hired me again" },
-];
-
 // One line per sentence, so the ask and the answer read as two beats.
 const sentences = HEADLINE.split(/(?<=\.)\s+/);
 
@@ -32,7 +27,6 @@ export default function Hero() {
                 See what I&apos;ve built <ArrowDown size={16} aria-hidden />
               </GhostLink>
             </div>
-            <p className="hero-facts">{proof.map((item) => item.label).join(" · ")}</p>
           </div>
           <HeroCard />
         </div>
