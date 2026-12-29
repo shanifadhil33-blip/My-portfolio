@@ -30,12 +30,15 @@ export default function ClientWork() {
             className="piece piece-front"
           >
             <PieceOutline shape="front" />
+            <PieceOutline shape="wide" />
             <span className="piece-body">
               <SitesArt />
-              <span role="heading" aria-level={3} className="piece-title">{project.title}</span>
-              <span className="piece-text">{project.brief}</span>
-              <span className="mt-3 block text-[15px] text-muted">{project.tags.slice(0, 2).join(" · ")}</span>
-              <span aria-hidden="true" className="stitch-link mt-2 inline-flex min-h-11 items-center self-start font-semibold text-foreground">Open</span>
+              <span className="piece-words">
+                <span role="heading" aria-level={3} className="piece-title">{project.title}</span>
+                <span className="piece-text">{project.brief}</span>
+                <span className="piece-tags">{project.tags.slice(0, 2).join(" · ")}</span>
+                <span aria-hidden="true" className="piece-open"><span className="stitch-link">Open</span></span>
+              </span>
             </span>
           </button>
         ))}

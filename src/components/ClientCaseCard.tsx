@@ -30,13 +30,13 @@ export default function ClientCaseCard({ study, shape }: { study: ClientCaseStud
       <PieceOutline shape={shape} />
       <div className="piece-body">
         {study.id === "vision-screening" ? <RingsArt /> : <ShortlistArt />}
-        <p className="text-[15px] font-semibold text-accent">{study.client}</p>
-        <h3 id={titleId}>{study.title}</h3>
-        <p className="client-case-summary piece-text">{study.summary}</p>
-        <p className="mt-3 text-[15px] text-muted">{study.stack.slice(0, 2).join(" · ")}</p>
-        <p className="mt-2" aria-hidden="true">
-          <span className="stitch-link inline-flex min-h-11 items-center font-semibold text-foreground">Open</span>
-        </p>
+        <div className="piece-words">
+          <h3 id={titleId} className="piece-title">{study.title}</h3>
+          <p className="piece-client">{study.client}</p>
+          <p className="client-case-summary piece-text">{study.summary}</p>
+          <p className="piece-tags">{study.stack.slice(0, 2).join(" · ")}</p>
+          <p className="piece-open" aria-hidden="true"><span className="stitch-link">Open</span></p>
+        </div>
       </div>
       <button
         ref={toggleRef}

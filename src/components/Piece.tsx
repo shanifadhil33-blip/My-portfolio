@@ -2,16 +2,21 @@
 
 const outlines = {
   front: [
-    "M0 1 H78 C79 9 86 14 100 15 V95 L96 100 H0 Z",
-    "M1.8 3 H76 C78 11 85 16.5 98.2 17.5 V94 L95 97.8 H1.8 Z",
+    "M0 .5 H80 C81 8 88 12 100 13 V96 L97 99.5 H0 Z",
+    "M2.8 3 H77.8 C79.5 10.4 87 14.8 97.2 15.4 V95 L95.6 97 H2.8 Z",
+  ],
+  // The front piece laid on its side, for tablets.
+  wide: [
+    "M0 .5 H90 C90.5 13 94 22.5 100 24 V93 L98.5 99.5 H0 Z",
+    "M1.4 5 H88.8 C89.6 17 93 27 98.6 28.6 V91.6 L97.8 95 H1.4 Z",
   ],
   sleeve: [
-    "M0 14 C14 12 28 1 50 1 C72 1 86 12 100 14 L95 100 H5 Z",
-    "M2.8 16.5 C16 14.5 29 4 50 4 C71 4 84 14.5 97.2 16.5 L92.8 97 H7.2 Z",
+    "M0 8 C14 7 29 .5 50 .5 C71 .5 86 7 100 8 L97.5 99.5 H2.5 Z",
+    "M2.9 10.4 C16 9.4 30 3 50 3 C70 3 84 9.4 97.1 10.4 L94.8 97 H5.2 Z",
   ],
   pocket: [
-    "M0 1 H100 V80 C100 92 88 100 72 100 H0 Z",
-    "M2.5 4 H97.5 V79.5 C97.5 90 86.5 97 71.5 97 H2.5 Z",
+    "M0 .5 H100 V84 C100 94 91 99.5 78 99.5 H0 Z",
+    "M2.8 3 H97.2 V83.4 C97.2 91.8 89.4 97 77.4 97 H2.8 Z",
   ],
 } as const;
 
@@ -21,7 +26,7 @@ export type PieceShape = keyof typeof outlines;
 export function PieceOutline({ shape }: { shape: PieceShape }) {
   const [cut, seam] = outlines[shape];
   return (
-    <svg className="piece-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+    <svg className={`piece-cut piece-cut-${shape}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
       <path className="cut-line" d={cut} />
       <path className="seam-line" d={seam} />
     </svg>
@@ -38,7 +43,7 @@ const sites = [
 /** One dashed site pattern, and four sites cut from it. */
 export function SitesArt() {
   return (
-    <svg className="piece-art" viewBox="0 30 504 252" role="img" aria-label="One dashed website pattern, and four websites cut from it in different colours">
+    <svg className="piece-art" preserveAspectRatio="xMinYMid meet" viewBox="0 30 504 252" role="img" aria-label="One dashed website pattern, and four websites cut from it in different colours">
       <path transform="translate(4 74) scale(1.45)" d="M0 0H92V70H0Z M10 14H50 M10 28H82 M10 40H70 M10 52H34V61H10Z" fill="none" stroke="#131d36" strokeWidth="1.5" strokeDasharray="5 3.5" />
       {sites.map(({ cloth, x, y }) => (
         <g key={cloth} transform={`translate(${x} ${y}) scale(1.45)`}>
@@ -54,7 +59,7 @@ export function SitesArt() {
 /** Many options, a short list sewn on. */
 export function ShortlistArt() {
   return (
-    <svg className="piece-art" viewBox="0 0 396 68" role="img" aria-label="Nine buttons, three of them sewn on: a short list picked from many options">
+    <svg className="piece-art" preserveAspectRatio="xMinYMid meet" viewBox="0 0 396 68" role="img" aria-label="Nine buttons, three of them sewn on: a short list picked from many options">
       {Array.from({ length: 9 }, (_, i) => {
         const on = i === 1 || i === 4 || i === 6;
         const x = 26 + i * 43;
@@ -83,7 +88,7 @@ const rings = [
 /** Landolt C rings, the shape used in the staff test. */
 export function RingsArt() {
   return (
-    <svg className="piece-art" viewBox="0 0 396 68" role="img" aria-label="A row of rings with a gap, each smaller than the last, as used in an eye test">
+    <svg className="piece-art" preserveAspectRatio="xMinYMid meet" viewBox="0 0 396 68" role="img" aria-label="A row of rings with a gap, each smaller than the last, as used in an eye test">
       {rings.map(({ d, x, turn }) => (
         <g key={d} transform={`translate(${x + d / 2} 34) rotate(${turn})`}>
           <circle r={d * 0.4} fill="none" stroke="#131d36" strokeWidth={d * 0.2} />
