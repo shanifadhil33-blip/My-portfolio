@@ -8,7 +8,7 @@ import ProjectImage from "./ProjectImage";
 import ProjectModal from "./ProjectModal";
 import { SectionHead } from "./ui";
 
-const FEATURED_SIZES = "(max-width: 1023px) 150vw, 860px";
+const FEATURED_SIZES = "(max-width: 1023px) 100vw, 860px";
 const SAMPLE_SIZES = "(max-width: 639px) 262px, 330px";
 
 /** The cloth each sample is mounted on. */
@@ -43,7 +43,7 @@ function Sample({ project, onOpen }: { project: Project; onOpen: () => void }) {
             src={project.thumbnail}
             alt={project.thumbnailAlt ?? `${project.title} screenshot`}
             sizes={SAMPLE_SIZES}
-            className="block aspect-[16/10] w-full object-cover object-left-top"
+            className="block aspect-[16/10] w-full object-contain"
           />
         </button>
       )}
